@@ -780,14 +780,18 @@ main,
 
 .letter-paper {
   margin-top: 18px;
-  padding: clamp(28px, 5vw, 48px);
+  padding: clamp(32px, 5.5vw, 54px);
   border-radius: var(--radius-lg);
-  background: linear-gradient(180deg, #faf3eb 0%, #f3e8dc 100%);
-  color: #2f2633;
-  box-shadow: var(--shadow-soft), 0 0 0 1px rgba(255, 248, 240, 0.4);
+  background:
+    radial-gradient(circle at 12% 8%, rgba(245, 208, 138, 0.22) 0%, transparent 45%),
+    radial-gradient(circle at 90% 92%, rgba(217, 154, 168, 0.18) 0%, transparent 48%),
+    linear-gradient(180deg, #fcf6ee 0%, #f5ebdf 100%);
+  color: #342838;
+  box-shadow: var(--shadow-soft), inset 0 0 0 1px rgba(181, 138, 120, 0.18), 0 0 0 1px rgba(255, 248, 240, 0.45);
   font-family: var(--font-serif);
-  font-size: clamp(1.12rem, 2.1vw, 1.28rem);
-  line-height: 1.72;
+  font-size: clamp(1.18rem, 2.25vw, 1.38rem);
+  line-height: 1.78;
+  letter-spacing: 0.008em;
 }
 
 .letter-paper[hidden] {
