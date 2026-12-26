@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=8" />
+  <link rel="stylesheet" href="style.css?v=9" />
   <!-- Open-source Lottie Web renderer (MIT License) for JSON vector animations -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
   <!-- Open-source fireworks-js (MIT License) by crashmax-dev -->
@@ -133,7 +133,7 @@
           </button>
         </div>
 
-        <p class="tap-hint" aria-hidden="true">Tap anywhere in the sky to spark fireworks</p>
+        <p class="guide-hint">Tap the button above to read your message · Tap the sky for fireworks</p>
       </div>
 
       <!-- Layered Vector Mountains & Pine Forest Silhouette (matches reference image) -->
@@ -214,16 +214,16 @@
         <header class="section-header">
           <p class="eyebrow">A note from the heart</p>
           <h2 id="letter-heading" class="section-title">Before the clock strikes twelve</h2>
-          <p class="section-subtitle">Tap the wax seal to open a little New Year letter saved for you.</p>
+          <p class="section-subtitle">Tap the red <strong>27</strong> wax seal below to open and read your message.</p>
         </header>
 
-        <div class="envelope-stage reveal-on-scroll">
+        <div class="envelope-stage">
           <button type="button" class="envelope-card" id="envelope-toggle" aria-expanded="false" aria-controls="letter-paper">
             <span class="envelope-flap" aria-hidden="true"></span>
             <span class="wax-seal" aria-hidden="true">27</span>
             <span class="envelope-prompt">
-              <strong id="envelope-label">Tap to break the seal</strong>
-              <span id="envelope-sub">A personal wish for 2027</span>
+              <strong id="envelope-label">Tap here to open your letter</strong>
+              <span id="envelope-sub">A private wish for 2027</span>
             </span>
           </button>
 
@@ -262,7 +262,7 @@
         <header class="section-header">
           <p class="eyebrow">Make a wish</p>
           <h2 id="wishes-heading" class="section-title">Release a lantern into 2027</h2>
-          <p class="section-subtitle">Write a dream, a hope, or a quiet promise for the new year — watch it float upward into the sky.</p>
+          <p class="section-subtitle">Type a wish in the box below, then tap <strong>Release lantern</strong> to watch it float upward. Your wishes stay privately on your own device.</p>
         </header>
 
         <form class="wish-form reveal-on-scroll" id="wish-form">
@@ -297,7 +297,7 @@
         <header class="section-header">
           <p class="eyebrow">Month by month</p>
           <h2 id="blessings-heading" class="section-title">12 blessings for your 2027</h2>
-          <p class="section-subtitle">Open any month to unwrap a little wish waiting for you throughout the year.</p>
+          <p class="section-subtitle">Tap any month card below to open and read its wish for you.</p>
         </header>
 
         <div class="months-grid" id="months-grid"></div>
@@ -317,7 +317,7 @@
         <header class="section-header">
           <p class="eyebrow">Save this link for later</p>
           <h2 id="openwhen-heading" class="section-title">Open when you need it</h2>
-          <p class="section-subtitle">Four pocket notes you can come back to any day of 2027.</p>
+          <p class="section-subtitle">Tap any card below to read a comforting pocket note you can revisit anytime in 2027.</p>
         </header>
 
         <div class="openwhen-grid" id="openwhen-grid"></div>
@@ -415,9 +415,9 @@
   <dialog id="share-dialog" class="gift-dialog" closedby="any" aria-labelledby="share-dialog-title">
     <div class="dialog-inner">
       <button type="button" class="dialog-close" data-close-dialog aria-label="Close personalize modal">✕</button>
-      <p class="dialog-eyebrow">Make it personal</p>
-      <h3 class="dialog-title" id="share-dialog-title">Personalize this link for someone special</h3>
-      <p class="dialog-sub">When they open your link, the countdown, letter, and notes will greet them by name.</p>
+      <p class="dialog-eyebrow">Send a private gift</p>
+      <h3 class="dialog-title" id="share-dialog-title">Create a private link for someone special</h3>
+      <p class="dialog-sub">Each link is private and encoded — only the person you send it to sees their own name and message. No one else can see what you wrote.</p>
 
       <form class="share-form" id="share-form">
         <label class="field">
@@ -451,6 +451,6 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=8"></script>
+  <script src="script.js?v=9"></script>
 </body>
 </html>
