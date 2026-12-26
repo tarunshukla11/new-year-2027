@@ -46,7 +46,7 @@
          HERO: Twilight Mountain & Pine Forest Countdown
          (Inspired by user's uploaded twilight illustration)
          ===================================================== -->
-    <section class="hero" id="hero" aria-label="Countdown to New Year 2027">
+    <section class="hero gift-scene is-active-scene" id="hero" data-scene="0" aria-label="Countdown to New Year 2027">
       <!-- Dynamic snow, twinkling stars & interactive fireworks canvas -->
       <canvas id="sky-canvas" class="sky-canvas" aria-hidden="true"></canvas>
 
@@ -110,12 +110,11 @@
         <p class="tz-note" id="tz-note">Counting down to midnight in your timezone</p>
 
         <div class="hero-cta-row">
-          <a href="#letter-section" class="btn-primary">
-            Open your letter
-            <span aria-hidden="true">↓</span>
-          </a>
+          <button type="button" class="btn-primary" id="btn-start-gift">
+            Open your gift ✨
+          </button>
           <button type="button" class="btn-ghost" id="btn-fireworks">
-            Launch fireworks ✨
+            Launch fireworks
           </button>
           <button type="button" class="btn-ghost" id="btn-preview-midnight">
             Preview 2027
@@ -198,10 +197,9 @@
     <!-- =====================================================
          SECTION 2: Sealed Personal Letter
          ===================================================== -->
-    <section class="section letter-section" id="letter-section" aria-labelledby="letter-heading" data-step-section="letter">
+    <section class="section letter-section gift-scene" id="letter-section" aria-labelledby="letter-heading" data-scene="1" hidden>
       <div class="container">
-        <header class="section-header reveal-on-scroll">
-          <p class="step-cue" data-step-cue="letter">Step 2 of 5 · Break the seal</p>
+        <header class="section-header">
           <p class="eyebrow">A note from the heart</p>
           <h2 id="letter-heading" class="section-title">Before the clock strikes twelve</h2>
           <p class="section-subtitle">Tap the wax seal to open a little New Year letter saved for you.</p>
@@ -236,10 +234,13 @@
               <span class="signature" id="letter-signature">Always cheering for you ♥</span>
             </p>
             <div class="letter-actions">
-              <button type="button" class="btn-soft" id="btn-close-letter">Fold letter back</button>
               <button type="button" class="btn-soft" id="btn-spark-hug">Send a hug back ♥</button>
+              <button type="button" class="btn-primary scene-next-btn" data-go-scene="2">Continue →</button>
             </div>
           </article>
+        </div>
+        <div class="scene-nav">
+          <button type="button" class="btn-ghost scene-back-btn" data-go-scene="0">← Countdown</button>
         </div>
       </div>
     </section>
@@ -247,10 +248,9 @@
     <!-- =====================================================
          SECTION 3: Release a Wish Lantern into the 2027 Sky
          ===================================================== -->
-    <section class="section lantern-section" id="wishes-section" aria-labelledby="wishes-heading" data-step-section="lantern">
+    <section class="section lantern-section gift-scene" id="wishes-section" aria-labelledby="wishes-heading" data-scene="2" hidden>
       <div class="container">
-        <header class="section-header reveal-on-scroll">
-          <p class="step-cue" data-step-cue="lantern">Step 3 of 5 · Send a wish skyward</p>
+        <header class="section-header">
           <p class="eyebrow">Make a wish</p>
           <h2 id="wishes-heading" class="section-title">Release a lantern into 2027</h2>
           <p class="section-subtitle">Write a dream, a hope, or a quiet promise for the new year — watch it float upward into the sky.</p>
@@ -271,48 +271,64 @@
 
         <p class="wish-feedback" id="wish-feedback" role="status" aria-live="polite"></p>
 
-        <ul class="wish-list reveal-on-scroll" id="wish-list" aria-label="Glowing wishes for 2027"></ul>
+        <ul class="wish-list" id="wish-list" aria-label="Glowing wishes for 2027"></ul>
+
+        <div class="scene-nav">
+          <button type="button" class="btn-ghost scene-back-btn" data-go-scene="1">← Back</button>
+          <button type="button" class="btn-primary scene-next-btn" data-go-scene="3">Next surprise →</button>
+        </div>
       </div>
     </section>
 
     <!-- =====================================================
          SECTION 4: 12 Months of Little Blessings
          ===================================================== -->
-    <section class="section blessings-section" id="blessings-section" aria-labelledby="blessings-heading" data-step-section="blessing">
+    <section class="section blessings-section gift-scene" id="blessings-section" aria-labelledby="blessings-heading" data-scene="3" hidden>
       <div class="container">
-        <header class="section-header reveal-on-scroll">
-          <p class="step-cue" data-step-cue="blessing">Step 4 of 5 · Pick a month</p>
+        <header class="section-header">
           <p class="eyebrow">Month by month</p>
           <h2 id="blessings-heading" class="section-title">12 blessings for your 2027</h2>
           <p class="section-subtitle">Open any month to unwrap a little wish waiting for you throughout the year.</p>
         </header>
 
         <div class="months-grid" id="months-grid"></div>
+
+        <div class="scene-nav">
+          <button type="button" class="btn-ghost scene-back-btn" data-go-scene="2">← Back</button>
+          <button type="button" class="btn-primary scene-next-btn" data-go-scene="4">Next surprise →</button>
+        </div>
       </div>
     </section>
 
     <!-- =====================================================
          SECTION 5: "Open When..." Sealed Notes
          ===================================================== -->
-    <section class="section openwhen-section" id="openwhen-section" aria-labelledby="openwhen-heading" data-step-section="note">
+    <section class="section openwhen-section gift-scene" id="openwhen-section" aria-labelledby="openwhen-heading" data-scene="4" hidden>
       <div class="container">
-        <header class="section-header reveal-on-scroll">
-          <p class="step-cue" data-step-cue="note">Step 5 of 5 · Open a pocket note</p>
+        <header class="section-header">
           <p class="eyebrow">Save this link for later</p>
           <h2 id="openwhen-heading" class="section-title">Open when you need it</h2>
           <p class="section-subtitle">Four pocket notes you can come back to any day of 2027.</p>
         </header>
 
         <div class="openwhen-grid" id="openwhen-grid"></div>
+
+        <div class="scene-nav">
+          <button type="button" class="btn-ghost scene-back-btn" data-go-scene="3">← Back</button>
+          <button type="button" class="btn-primary scene-next-btn" data-go-scene="5">One last thing →</button>
+        </div>
       </div>
     </section>
 
     <!-- =====================================================
          SECTION 6: Reflection & Toast to 2027
          ===================================================== -->
-    <section class="section toast-section" id="toast-section" aria-labelledby="toast-heading">
+    <section class="section toast-section gift-scene" id="toast-section" aria-labelledby="toast-heading" data-scene="5" hidden>
       <div class="container">
-        <div class="toast-card reveal-on-scroll">
+        <div class="toast-card">
+          <div class="finale-lottie-stage">
+            <div class="finale-lottie" id="finale-heart-lottie" aria-hidden="true"></div>
+          </div>
           <p class="eyebrow">A quiet toast</p>
           <h2 id="toast-heading" class="section-title">Thank you for being part of 2026</h2>
           <p class="toast-copy">
@@ -343,68 +359,18 @@
             </button>
           </div>
           <p class="hug-counter" id="hug-counter" role="status" aria-live="polite"></p>
+          <div class="scene-nav">
+            <button type="button" class="btn-ghost scene-back-btn" data-go-scene="4">← Back</button>
+            <button type="button" class="btn-soft" data-go-scene="0">Back to countdown ✨</button>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" id="site-footer" hidden>
     <p>Crafted under a twilight sky · Happy New Year <strong>2027</strong> ✨</p>
-    <a href="#hero" class="footer-link">Back to countdown ↑</a>
   </footer>
-
-  <!-- =====================================================
-       Guided Step-by-Step Journey Dock (Bottom Floating Pill)
-       ===================================================== -->
-  <aside class="journey-dock" id="journey-dock" aria-label="2027 Gift Journey progress">
-    <div class="journey-bar-wrap" aria-hidden="true">
-      <div class="journey-bar-fill" id="journey-bar-fill"></div>
-    </div>
-    <div class="journey-row">
-      <div class="journey-status">
-        <span class="journey-count" id="journey-count">0/5</span>
-        <span class="journey-label" id="journey-label">Start: Spark fireworks</span>
-      </div>
-      <div class="journey-steps" id="journey-steps" role="list">
-        <button type="button" class="j-dot" data-jump="fireworks" title="1. Spark fireworks" aria-label="Step 1: Spark fireworks">1</button>
-        <button type="button" class="j-dot" data-jump="letter" title="2. Open your letter" aria-label="Step 2: Open your letter">2</button>
-        <button type="button" class="j-dot" data-jump="lantern" title="3. Release a wish lantern" aria-label="Step 3: Release a wish lantern">3</button>
-        <button type="button" class="j-dot" data-jump="blessing" title="4. Unwrap a blessing" aria-label="Step 4: Unwrap a blessing">4</button>
-        <button type="button" class="j-dot" data-jump="note" title="5. Open a pocket note" aria-label="Step 5: Open a pocket note">5</button>
-      </div>
-      <button type="button" class="journey-next-btn" id="journey-next-btn">Next →</button>
-    </div>
-  </aside>
-
-  <!-- Step Completion Celebration Toast (Lottie JSON check_burst) -->
-  <div class="step-toast" id="step-toast" role="status" aria-live="polite" hidden>
-    <div class="step-toast-lottie" id="toast-lottie" aria-hidden="true"></div>
-    <div class="step-toast-text">
-      <strong id="toast-title">Step complete!</strong>
-      <span id="toast-sub">Next stop unlocked</span>
-    </div>
-    <button type="button" class="step-toast-cta" id="toast-next-btn">Go →</button>
-  </div>
-
-  <!-- Grand Finale Unlocked Modal (5/5 Complete) -->
-  <dialog id="finale-dialog" class="gift-dialog finale-dialog" closedby="any" aria-labelledby="finale-title">
-    <div class="dialog-inner finale-inner">
-      <button type="button" class="dialog-close" data-close-dialog aria-label="Close finale">✕</button>
-      <div class="finale-lottie-stage">
-        <div class="finale-lottie" id="finale-heart-lottie" aria-hidden="true"></div>
-      </div>
-      <p class="dialog-eyebrow">5 of 5 completed ✨</p>
-      <h3 class="dialog-title" id="finale-title">You unlocked all of 2027!</h3>
-      <p class="dialog-body" id="finale-body">
-        Thank you for taking a quiet minute to explore every little surprise here. Here’s one final promise for the new year: no matter what 2027 brings, you’ll always have someone cheering for your happiness.
-      </p>
-      <p class="dialog-footer-note" id="finale-signoff">Happy New Year 2027 ♥</p>
-      <div class="dialog-actions finale-actions">
-        <button type="button" class="btn-soft" id="btn-reset-journey">Replay journey</button>
-        <button type="button" class="btn-primary" id="btn-finale-share">Send to someone special →</button>
-      </div>
-    </div>
-  </dialog>
 
   <!-- =====================================================
        Native Accessible Dialog: Month Blessing / Open-When Note
