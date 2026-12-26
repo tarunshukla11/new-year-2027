@@ -655,44 +655,44 @@
 
   /* ---------- 8. 12 Months of Little Blessings & Open-When Notes ---------- */
   const blessings = [
-    { num: '01', name: 'January', theme: 'Fresh Starts', text: 'May January give you a gentle reset — no rush, no pressure, just one clear step toward what makes your heart feel light.' },
-    { num: '02', name: 'February', theme: 'Warmth', text: 'May February wrap you in small comforts: warm drinks, honest conversations, and reminders of how deeply you matter.' },
-    { num: '03', name: 'March', theme: 'New Growth', text: 'May the quiet efforts you planted last year finally start blooming into opportunities you didn’t even expect.' },
-    { num: '04', name: 'April', theme: 'Lightness', text: 'May April bring easy laughter, sunny pauses, and the relief of letting go of things that were never yours to carry.' },
-    { num: '05', name: 'May', theme: 'Confidence', text: 'May you walk into every room in May knowing you belong there — your kindness and your mind are both rare gifts.' },
-    { num: '06', name: 'June', theme: 'Joy', text: 'May June hand you a memory so golden that you’ll still be smiling about it years from now.' },
-    { num: '07', name: 'July', theme: 'Rest', text: 'May July remind you that rest is not laziness. Slow down, breathe deep, and let yourself simply enjoy being here.' },
-    { num: '08', name: 'August', theme: 'Momentum', text: 'May August surprise you with a breakthrough, a helpful voice, or a clear sign that you are right on track.' },
-    { num: '09', name: 'September', theme: 'Clarity', text: 'May September bring crisp focus to your plans and peace to your heart about the chapters ahead.' },
-    { num: '10', name: 'October', theme: 'Gratitude', text: 'May October be rich with cozy evenings, loyal company, and moments where you think, “I’m really glad I’m here.”' },
-    { num: '11', name: 'November', theme: 'Kindness', text: 'May November surround you with people who notice the little things about you and celebrate your wins loudly.' },
-    { num: '12', name: 'December', theme: 'Fulfillment', text: 'May you reach December 2027 proud of how far you’ve come, grateful for who you became, and excited for what’s next.' }
+    { num: '01', name: 'January', theme: 'Gentle Beginnings', text: 'May January meet you softly — no rushing, no heavy expectations. Just slow coffee, quiet clarity, and the comforting feeling that you have all the time you need to bloom.' },
+    { num: '02', name: 'February', theme: 'Warm Company', text: 'May February bring warm hands, lingering conversations, and small unexpected moments that remind you how effortlessly you are cherished.' },
+    { num: '03', name: 'March', theme: 'Quiet Growth', text: 'May everything you worked on quietly behind the scenes finally start opening its doors — gently, steadily, and right on time.' },
+    { num: '04', name: 'April', theme: 'Lighter Days', text: 'May April bring sunlight through your window, laughter that catches you off guard, and the sweet relief of setting down what no longer belongs to you.' },
+    { num: '05', name: 'May', theme: 'Self-Trust', text: 'May you walk through May trusting your own heart a little more. Your kindness, your honesty, and your presence are quietly rare gifts.' },
+    { num: '06', name: 'June', theme: 'Golden Hours', text: 'May June give you at least one evening so warm and unhurried that you catch yourself wishing you could bottle it and keep it forever.' },
+    { num: '07', name: 'July', theme: 'Deep Rest', text: 'May July give you full permission to pause without guilt. To breathe slowly, enjoy quiet afternoons, and let yourself simply be.' },
+    { num: '08', name: 'August', theme: 'Gentle Momentum', text: 'May August surprise you with good news on an ordinary day — a reminder that the universe hasn’t forgotten a single wish you whispered.' },
+    { num: '09', name: 'September', theme: 'Clear Skies', text: 'May September bring calm focus to your plans and a warm sense of pride for how gracefully you’ve carried yourself this far.' },
+    { num: '10', name: 'October', theme: 'Cozy Gratitude', text: 'May October be rich with golden evenings, comforting music, and people who notice the tiny details that make you smile.' },
+    { num: '11', name: 'November', theme: 'Belonging', text: 'May November surround you with voices that celebrate your smallest wins like grand milestones and make you feel completely at home.' },
+    { num: '12', name: 'December', theme: 'Peace & Pride', text: 'May you reach December 2027 feeling lighter, warmer, and quietly amazed at the life and love you built along the way.' }
   ];
 
   const openWhenNotes = [
     {
       icon: '😊',
-      label: 'Pocket note 01',
+      label: 'For a bright moment',
       title: 'Open when you need a smile',
-      body: 'Quick reminder: somewhere out there, someone remembers a joke you told, a kindness you showed, or the way you made a heavy day feel lighter. You leave good ripples everywhere you go.'
+      body: 'Just a quiet truth you might forget: somewhere out there, someone still smiles when they remember something you said, a tiny kindness you offered, or how safe it felt to just be around you. You leave warmth behind wherever you go.'
     },
     {
       icon: '🌙',
-      label: 'Pocket note 02',
+      label: 'For a heavy evening',
       title: 'Open when you feel overwhelmed',
-      body: 'You don’t have to solve the whole year tonight. Take one breath, drink a glass of water, and handle just the next tiny step. You’ve survived 100% of your hardest days — and you’ll get through this one too.'
+      body: 'You don’t need to figure out the whole year tonight. Unclench your shoulders, take one slow breath, and let tomorrow wait until morning. You have gently survived every hard season before this — and this one won’t defeat you either.'
     },
     {
       icon: '✨',
-      label: 'Pocket note 03',
+      label: 'For the quiet climb',
       title: 'Open when you’re chasing a big dream',
-      body: 'Keep going, even on the quiet days when nobody else sees the progress yet. Every great story looks uncertain in the middle. I am rooting for you louder than you know.'
+      body: 'Please keep going, even on the quiet days when nobody else sees how hard you’re trying. The most meaningful things grow slowly in the dark before anyone notices. I believe in you more than words fit on a screen.'
     },
     {
       icon: '💌',
-      label: 'Pocket note 04',
+      label: 'For the miles between',
       title: 'Open when you miss me',
-      body: 'No matter how busy life gets or how many miles sit between us, you are always just one message away. Send me a voice note, a random photo, or just a “hi” — it will make my day.'
+      body: 'No matter how busy the calendar gets or how far apart we are, my door is always open to you. Send a random photo, a half-asleep voice note, or just a “hey” — hearing from you will always make my day warmer.'
     }
   ];
 
@@ -989,6 +989,7 @@
 
   /* ---------- 14. Smooth One-Page-at-a-Time Chapter Transitions ---------- */
   const scenes = Array.from(document.querySelectorAll('.gift-scene'));
+  const topCountdownBtn = document.getElementById('btn-top-countdown');
   let activeSceneIdx = 0;
   let isTransitioning = false;
 
@@ -1012,6 +1013,7 @@
       next.hidden = false;
       next.classList.add('is-active-scene');
       activeSceneIdx = nextIdx;
+      if (topCountdownBtn) topCountdownBtn.hidden = nextIdx === 0;
       window.scrollTo({ top: 0, behavior: 'auto' });
 
       if (nextIdx === 0) {
@@ -1026,7 +1028,11 @@
       }
 
       isTransitioning = false;
-    }, 280);
+    }, 340);
+  }
+
+  if (topCountdownBtn) {
+    topCountdownBtn.addEventListener('click', () => goToScene(0));
   }
 
   const startGiftBtn = document.getElementById('btn-start-gift');
