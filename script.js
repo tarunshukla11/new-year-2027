@@ -268,18 +268,9 @@
   const canvas = document.getElementById('sky-canvas');
   const ctx = canvas.getContext('2d');
   const heroEl = document.getElementById('hero');
-  const motionBtn = document.getElementById('toggle-motion');
-  const motionIcon = document.getElementById('motion-icon');
-  const motionLabel = document.getElementById('motion-label');
 
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let motionPaused = prefersReducedMotion;
-
-  function syncMotionButton() {
-    motionIcon.textContent = motionPaused ? '▶' : '⏸';
-    motionLabel.textContent = motionPaused ? 'Play sky' : 'Pause sky';
-  }
-  syncMotionButton();
+  const motionPaused = false;
 
   let cw = 0;
   let ch = 0;
@@ -469,22 +460,12 @@
   resizeCanvas();
   initSkyParticles();
   drawSkyFrame();
-  if (!motionPaused) ensureLoop();
+  ensureLoop();
 
   window.addEventListener('resize', () => {
     resizeCanvas();
     initSkyParticles();
     drawSkyFrame();
-  });
-
-  motionBtn.addEventListener('click', () => {
-    motionPaused = !motionPaused;
-    syncMotionButton();
-    if (!motionPaused) {
-      ensureLoop();
-    } else {
-      drawSkyFrame();
-    }
   });
 
   // Tap anywhere in hero sky to spark fireworks
