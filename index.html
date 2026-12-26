@@ -15,6 +15,8 @@
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="style.css" />
+  <!-- Open-source Lottie Web renderer (MIT License) for JSON vector animations -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 </head>
 <body>
   <!-- Skip link for keyboard accessibility -->
@@ -74,7 +76,11 @@
 
       <!-- Center Typography & Live Countdown -->
       <div class="hero-content">
-        <p class="hero-for" id="hero-for">Made with love for you</p>
+        <div class="hero-for-row">
+          <div class="lottie-sparkle-mini" data-lottie="sparkles" aria-hidden="true"></div>
+          <p class="hero-for" id="hero-for">Made with love for you</p>
+          <div class="lottie-sparkle-mini" data-lottie="sparkles" aria-hidden="true"></div>
+        </div>
 
         <h1 class="hero-title">
           <span class="title-happy">HAPPY</span>
@@ -196,9 +202,10 @@
     <!-- =====================================================
          SECTION 2: Sealed Personal Letter
          ===================================================== -->
-    <section class="section letter-section" id="letter-section" aria-labelledby="letter-heading">
+    <section class="section letter-section" id="letter-section" aria-labelledby="letter-heading" data-step-section="letter">
       <div class="container">
         <header class="section-header reveal-on-scroll">
+          <p class="step-cue" data-step-cue="letter">Step 2 of 5 · Break the seal</p>
           <p class="eyebrow">A note from the heart</p>
           <h2 id="letter-heading" class="section-title">Before the clock strikes twelve</h2>
           <p class="section-subtitle">Tap the wax seal to open a little New Year letter saved for you.</p>
@@ -244,9 +251,10 @@
     <!-- =====================================================
          SECTION 3: Release a Wish Lantern into the 2027 Sky
          ===================================================== -->
-    <section class="section lantern-section" id="wishes-section" aria-labelledby="wishes-heading">
+    <section class="section lantern-section" id="wishes-section" aria-labelledby="wishes-heading" data-step-section="lantern">
       <div class="container">
         <header class="section-header reveal-on-scroll">
+          <p class="step-cue" data-step-cue="lantern">Step 3 of 5 · Send a wish skyward</p>
           <p class="eyebrow">Make a wish</p>
           <h2 id="wishes-heading" class="section-title">Release a lantern into 2027</h2>
           <p class="section-subtitle">Write a dream, a hope, or a quiet promise for the new year — watch it float upward into the sky.</p>
@@ -274,9 +282,10 @@
     <!-- =====================================================
          SECTION 4: 12 Months of Little Blessings
          ===================================================== -->
-    <section class="section blessings-section" id="blessings-section" aria-labelledby="blessings-heading">
+    <section class="section blessings-section" id="blessings-section" aria-labelledby="blessings-heading" data-step-section="blessing">
       <div class="container">
         <header class="section-header reveal-on-scroll">
+          <p class="step-cue" data-step-cue="blessing">Step 4 of 5 · Pick a month</p>
           <p class="eyebrow">Month by month</p>
           <h2 id="blessings-heading" class="section-title">12 blessings for your 2027</h2>
           <p class="section-subtitle">Open any month to unwrap a little wish waiting for you throughout the year.</p>
@@ -289,9 +298,10 @@
     <!-- =====================================================
          SECTION 5: "Open When..." Sealed Notes
          ===================================================== -->
-    <section class="section openwhen-section" id="openwhen-section" aria-labelledby="openwhen-heading">
+    <section class="section openwhen-section" id="openwhen-section" aria-labelledby="openwhen-heading" data-step-section="note">
       <div class="container">
         <header class="section-header reveal-on-scroll">
+          <p class="step-cue" data-step-cue="note">Step 5 of 5 · Open a pocket note</p>
           <p class="eyebrow">Save this link for later</p>
           <h2 id="openwhen-heading" class="section-title">Open when you need it</h2>
           <p class="section-subtitle">Four pocket notes you can come back to any day of 2027.</p>
@@ -346,6 +356,59 @@
     <p>Crafted under a twilight sky · Happy New Year <strong>2027</strong> ✨</p>
     <a href="#hero" class="footer-link">Back to countdown ↑</a>
   </footer>
+
+  <!-- =====================================================
+       Guided Step-by-Step Journey Dock (Bottom Floating Pill)
+       ===================================================== -->
+  <aside class="journey-dock" id="journey-dock" aria-label="2027 Gift Journey progress">
+    <div class="journey-bar-wrap" aria-hidden="true">
+      <div class="journey-bar-fill" id="journey-bar-fill"></div>
+    </div>
+    <div class="journey-row">
+      <div class="journey-status">
+        <span class="journey-count" id="journey-count">0/5</span>
+        <span class="journey-label" id="journey-label">Start: Spark fireworks</span>
+      </div>
+      <div class="journey-steps" id="journey-steps" role="list">
+        <button type="button" class="j-dot" data-jump="fireworks" title="1. Spark fireworks" aria-label="Step 1: Spark fireworks">1</button>
+        <button type="button" class="j-dot" data-jump="letter" title="2. Open your letter" aria-label="Step 2: Open your letter">2</button>
+        <button type="button" class="j-dot" data-jump="lantern" title="3. Release a wish lantern" aria-label="Step 3: Release a wish lantern">3</button>
+        <button type="button" class="j-dot" data-jump="blessing" title="4. Unwrap a blessing" aria-label="Step 4: Unwrap a blessing">4</button>
+        <button type="button" class="j-dot" data-jump="note" title="5. Open a pocket note" aria-label="Step 5: Open a pocket note">5</button>
+      </div>
+      <button type="button" class="journey-next-btn" id="journey-next-btn">Next →</button>
+    </div>
+  </aside>
+
+  <!-- Step Completion Celebration Toast (Lottie JSON check_burst) -->
+  <div class="step-toast" id="step-toast" role="status" aria-live="polite" hidden>
+    <div class="step-toast-lottie" id="toast-lottie" aria-hidden="true"></div>
+    <div class="step-toast-text">
+      <strong id="toast-title">Step complete!</strong>
+      <span id="toast-sub">Next stop unlocked</span>
+    </div>
+    <button type="button" class="step-toast-cta" id="toast-next-btn">Go →</button>
+  </div>
+
+  <!-- Grand Finale Unlocked Modal (5/5 Complete) -->
+  <dialog id="finale-dialog" class="gift-dialog finale-dialog" closedby="any" aria-labelledby="finale-title">
+    <div class="dialog-inner finale-inner">
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close finale">✕</button>
+      <div class="finale-lottie-stage">
+        <div class="finale-lottie" id="finale-heart-lottie" aria-hidden="true"></div>
+      </div>
+      <p class="dialog-eyebrow">5 of 5 completed ✨</p>
+      <h3 class="dialog-title" id="finale-title">You unlocked all of 2027!</h3>
+      <p class="dialog-body" id="finale-body">
+        Thank you for taking a quiet minute to explore every little surprise here. Here’s one final promise for the new year: no matter what 2027 brings, you’ll always have someone cheering for your happiness.
+      </p>
+      <p class="dialog-footer-note" id="finale-signoff">Happy New Year 2027 ♥</p>
+      <div class="dialog-actions finale-actions">
+        <button type="button" class="btn-soft" id="btn-reset-journey">Replay journey</button>
+        <button type="button" class="btn-primary" id="btn-finale-share">Send to someone special →</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- =====================================================
        Native Accessible Dialog: Month Blessing / Open-When Note
