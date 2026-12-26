@@ -559,29 +559,101 @@ body {
   color: var(--ink-muted);
 }
 
-/* Subtle twilight background shifts across sections */
-.letter-section {
-  background: linear-gradient(180deg, #141223 0%, #1a172b 100%);
-}
-
-.lantern-section {
-  background:
-    radial-gradient(circle at 50% 40%, rgba(245, 208, 138, 0.08) 0%, transparent 60%),
-    linear-gradient(180deg, #1a172b 0%, #161426 100%);
-}
-
-.blessings-section {
-  background: linear-gradient(180deg, #161426 0%, #1b172c 100%);
-}
-
-.openwhen-section {
-  background:
-    radial-gradient(circle at 20% 25%, rgba(200, 141, 156, 0.09) 0%, transparent 50%),
-    linear-gradient(180deg, #1b172c 0%, #151324 100%);
-}
-
+/* Subtle twilight background shifts across sections (semi-transparent so ambient sky & aurora glow through!) */
+.letter-section,
+.lantern-section,
+.blessings-section,
+.openwhen-section,
 .toast-section {
-  background: linear-gradient(180deg, #151324 0%, #1f1930 100%);
+  background: transparent;
+}
+
+/* ==========================================================================
+   Persistent Animated Ambient Background (Every Page)
+   ========================================================================== */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background: linear-gradient(180deg, #1b182c 0%, #141223 55%, #1d162a 100%);
+}
+
+.aurora-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(78px);
+  opacity: 0.42;
+  will-change: transform, opacity;
+}
+
+.aurora-orb--rose {
+  width: 48vw;
+  height: 48vw;
+  max-width: 560px;
+  max-height: 560px;
+  top: -12%;
+  right: -8%;
+  background: radial-gradient(circle, rgba(208, 128, 148, 0.72) 0%, transparent 70%);
+  animation: orbDriftA 18s ease-in-out infinite alternate;
+}
+
+.aurora-orb--gold {
+  width: 42vw;
+  height: 42vw;
+  max-width: 480px;
+  max-height: 480px;
+  bottom: -14%;
+  left: -10%;
+  background: radial-gradient(circle, rgba(245, 200, 128, 0.38) 0%, transparent 70%);
+  animation: orbDriftB 22s ease-in-out infinite alternate;
+}
+
+.aurora-orb--indigo {
+  width: 52vw;
+  height: 52vw;
+  max-width: 600px;
+  max-height: 600px;
+  top: 28%;
+  left: 34%;
+  background: radial-gradient(circle, rgba(124, 96, 178, 0.34) 0%, transparent 70%);
+  animation: orbDriftC 26s ease-in-out infinite alternate;
+}
+
+@keyframes orbDriftA {
+  from { transform: translate3d(0, 0, 0) scale(1); }
+  to { transform: translate3d(-60px, 55px, 0) scale(1.14); }
+}
+
+@keyframes orbDriftB {
+  from { transform: translate3d(0, 0, 0) scale(1.05); }
+  to { transform: translate3d(70px, -50px, 0) scale(0.95); }
+}
+
+@keyframes orbDriftC {
+  from { transform: translate3d(-30px, 20px, 0) scale(0.96); }
+  to { transform: translate3d(40px, -45px, 0) scale(1.12); }
+}
+
+.ambient-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+}
+
+main,
+.site-footer {
+  position: relative;
+  z-index: 2;
+}
+
+.btn-hero-main {
+  padding: 13px 28px;
+  font-size: 0.96rem;
 }
 
 /* ==========================================================================
