@@ -500,7 +500,6 @@
   const envelopeToggle = document.getElementById('envelope-toggle');
   const envelopeLabel = document.getElementById('envelope-label');
   const letterPaper = document.getElementById('letter-paper');
-  const btnCloseLetter = document.getElementById('btn-close-letter');
 
   function setLetterOpen(open) {
     envelopeToggle.setAttribute('aria-expanded', String(open));
@@ -508,7 +507,6 @@
     envelopeLabel.textContent = open ? 'Letter opened ✨' : 'Tap to break the seal';
     if (open) {
       playSparkleChime();
-      letterPaper.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
   }
 
@@ -516,8 +514,6 @@
     const isOpen = envelopeToggle.getAttribute('aria-expanded') === 'true';
     setLetterOpen(!isOpen);
   });
-
-  btnCloseLetter.addEventListener('click', () => setLetterOpen(false));
 
   /* ---------- 7. Release Wish Lanterns (saved locally) ---------- */
   const WISH_KEY = 'ny2027_wishes';
@@ -822,7 +818,6 @@
   }
 
   /* ---------- 13. Open-Source Lottie JSON Animations ---------- */
-  let toastLottieAnim = null;
   let finaleLottieAnim = null;
 
   function initLottieAnimations() {
@@ -832,29 +827,18 @@
       window.lottie.loadAnimation({
         container: el,
         renderer: 'svg',
-        loop: !prefersReducedMotion,
-        autoplay: !prefersReducedMotion,
+        loop: true,
+        autoplay: true,
         path: 'animations/sparkles.json'
       });
     });
-
-    const toastContainer = document.getElementById('toast-lottie');
-    if (toastContainer) {
-      toastLottieAnim = window.lottie.loadAnimation({
-        container: toastContainer,
-        renderer: 'svg',
-        loop: false,
-        autoplay: false,
-        path: 'animations/check_burst.json'
-      });
-    }
 
     const finaleContainer = document.getElementById('finale-heart-lottie');
     if (finaleContainer) {
       finaleLottieAnim = window.lottie.loadAnimation({
         container: finaleContainer,
         renderer: 'svg',
-        loop: !prefersReducedMotion,
+        loop: true,
         autoplay: true,
         path: 'animations/heart_pulse.json'
       });
@@ -863,188 +847,61 @@
 
   window.addEventListener('load', initLottieAnimations);
 
-  /* ---------- 14. Guided Step-by-Step 2027 Gift Journey ---------- */
-  const JOURNEY_KEY = 'ny2027_journey_v1';
-  const JOURNEY_STEPS = [
-    { id: 'fireworks', label: 'Spark fireworks', target: '#hero' },
-    { id: 'letter', label: 'Open your letter', target: '#letter-section' },
-    { id: 'lantern', label: 'Release a wish lantern', target: '#wishes-section' },
-    { id: 'blessing', label: 'Unwrap a blessing', target: '#blessings-section' },
-    { id: 'note', label: 'Open a pocket note', target: '#openwhen-section' }
-  ];
+  /* ---------- 14. Smooth One-Page-at-a-Time Chapter Transitions ---------- */
+  const scenes = Array.from(document.querySelectorAll('.gift-scene'));
+  let activeSceneIdx = 0;
+  let isTransitioning = false;
 
-  function loadJourney() {
-    try {
-      const saved = JSON.parse(localStorage.getItem(JOURNEY_KEY) || '[]');
-      return new Set(Array.isArray(saved) ? saved : []);
-    } catch {
-      return new Set();
-    }
-  }
+  function goToScene(targetIdx) {
+    const nextIdx = Math.max(0, Math.min(scenes.length - 1, Number(targetIdx)));
+    if (nextIdx === activeSceneIdx || isTransitioning) return;
 
-  function saveJourney(set) {
-    try {
-      localStorage.setItem(JOURNEY_KEY, JSON.stringify([...set]));
-    } catch {
-      /* ignore */
-    }
-  }
+    const current = scenes[activeSceneIdx];
+    const next = scenes[nextIdx];
+    isTransitioning = true;
 
-  const completedSteps = loadJourney();
-  const journeyBarFill = document.getElementById('journey-bar-fill');
-  const journeyCount = document.getElementById('journey-count');
-  const journeyLabel = document.getElementById('journey-label');
-  const journeyNextBtn = document.getElementById('journey-next-btn');
-  const stepToast = document.getElementById('step-toast');
-  const toastTitle = document.getElementById('toast-title');
-  const toastSub = document.getElementById('toast-sub');
-  const toastNextBtn = document.getElementById('toast-next-btn');
-  const finaleDialog = document.getElementById('finale-dialog');
+    current.classList.remove('is-active-scene');
+    current.classList.add('is-leaving-scene');
 
-  let toastHideTimer = null;
-  let finaleShown = completedSteps.size === JOURNEY_STEPS.length;
+    playSparkleChime();
 
-  function getNextIncompleteStep() {
-    return JOURNEY_STEPS.find((s) => !completedSteps.has(s.id)) || null;
-  }
+    setTimeout(() => {
+      current.hidden = true;
+      current.classList.remove('is-leaving-scene');
 
-  function jumpToStep(step) {
-    if (!step) {
-      finaleDialog.showModal();
-      return;
-    }
-    const el = document.querySelector(step.target);
-    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
+      next.hidden = false;
+      next.classList.add('is-active-scene');
+      activeSceneIdx = nextIdx;
+      window.scrollTo({ top: 0, behavior: 'auto' });
 
-  function renderJourneyUI() {
-    const done = completedSteps.size;
-    const total = JOURNEY_STEPS.length;
-    const pct = Math.round((done / total) * 100);
-    const nextStep = getNextIncompleteStep();
-
-    journeyBarFill.style.width = `${pct}%`;
-    journeyCount.textContent = `${done}/${total}`;
-
-    if (nextStep) {
-      journeyLabel.textContent = `Next: ${nextStep.label}`;
-      journeyNextBtn.textContent = 'Next →';
-    } else {
-      journeyLabel.textContent = 'All 5 surprises unlocked ✨';
-      journeyNextBtn.textContent = 'Finale ✨';
-    }
-
-    document.querySelectorAll('.j-dot').forEach((dot) => {
-      const id = dot.dataset.jump;
-      const isDone = completedSteps.has(id);
-      const isCurrent = nextStep && nextStep.id === id;
-      dot.classList.toggle('is-done', isDone);
-      dot.classList.toggle('is-current', Boolean(isCurrent));
-      if (isDone) dot.textContent = '✓';
-      else {
-        const idx = JOURNEY_STEPS.findIndex((s) => s.id === id);
-        dot.textContent = String(idx + 1);
-      }
-    });
-
-    document.querySelectorAll('[data-step-cue]').forEach((cue) => {
-      const id = cue.dataset.stepCue;
-      const isDone = completedSteps.has(id);
-      const isCurrent = nextStep && nextStep.id === id;
-      cue.classList.toggle('is-done', isDone);
-      cue.classList.toggle('is-active', Boolean(isCurrent));
-      const idx = JOURNEY_STEPS.findIndex((s) => s.id === id);
-      if (isDone) cue.textContent = `✓ Step ${idx + 1} completed`;
-      else if (isCurrent) cue.textContent = `✨ Next stop · Step ${idx + 1} of 5`;
-      else cue.textContent = `Step ${idx + 1} of 5`;
-    });
-
-    document.querySelectorAll('[data-step-section]').forEach((sec) => {
-      const id = sec.dataset.stepSection;
-      sec.classList.toggle('is-next-target', Boolean(nextStep && nextStep.id === id));
-    });
-  }
-
-  function showStepToast(completedLabel, nextStep) {
-    toastTitle.textContent = `✓ ${completedLabel}`;
-    toastSub.textContent = nextStep ? `Next: ${nextStep.label}` : 'All 5 unlocked — opening your finale!';
-    toastNextBtn.textContent = nextStep ? 'Go →' : 'Open ✨';
-    stepToast.hidden = false;
-
-    if (toastLottieAnim) {
-      toastLottieAnim.goToAndPlay(0, true);
-    }
-
-    toastNextBtn.onclick = () => {
-      stepToast.hidden = true;
-      jumpToStep(nextStep);
-    };
-
-    if (toastHideTimer) clearTimeout(toastHideTimer);
-    toastHideTimer = setTimeout(() => {
-      stepToast.hidden = true;
-    }, 5200);
-  }
-
-  function completeStep(id) {
-    if (completedSteps.has(id)) return;
-    completedSteps.add(id);
-    saveJourney(completedSteps);
-    renderJourneyUI();
-
-    const stepObj = JOURNEY_STEPS.find((s) => s.id === id);
-    const nextStep = getNextIncompleteStep();
-    showStepToast(stepObj ? stepObj.label : 'Step done', nextStep);
-
-    if (completedSteps.size === JOURNEY_STEPS.length && !finaleShown) {
-      finaleShown = true;
-      setTimeout(() => {
-        launchFireworkSalvo(8);
+      if (nextIdx === 0) {
+        resizeCanvas();
+        initSkyParticles();
         ensureLoop();
-        playSparkleChime();
-        finaleDialog.showModal();
-        if (finaleLottieAnim) finaleLottieAnim.play();
-      }, 950);
-    }
+      }
+      if (nextIdx === 5 && finaleLottieAnim) {
+        finaleLottieAnim.play();
+      }
+
+      isTransitioning = false;
+    }, 280);
   }
 
-  // Wire dock controls
-  journeyNextBtn.addEventListener('click', () => jumpToStep(getNextIncompleteStep()));
-  document.querySelectorAll('.j-dot').forEach((dot) => {
-    dot.addEventListener('click', () => {
-      const step = JOURNEY_STEPS.find((s) => s.id === dot.dataset.jump);
-      jumpToStep(step);
+  const startGiftBtn = document.getElementById('btn-start-gift');
+  if (startGiftBtn) {
+    startGiftBtn.addEventListener('click', () => goToScene(1));
+  }
+
+  document.querySelectorAll('[data-go-scene]').forEach((btn) => {
+    btn.addEventListener('click', () => goToScene(btn.dataset.goScene));
+  });
+
+  // Top brand mark returns smoothly to countdown hero
+  const brandLink = document.querySelector('.brand-mark');
+  if (brandLink) {
+    brandLink.addEventListener('click', (e) => {
+      e.preventDefault();
+      goToScene(0);
     });
-  });
-
-  // Wire task completion triggers
-  heroEl.addEventListener('click', (event) => {
-    if (!event.target.closest('a, button, dialog')) completeStep('fireworks');
-  });
-  document.getElementById('btn-fireworks').addEventListener('click', () => completeStep('fireworks'));
-  envelopeToggle.addEventListener('click', () => completeStep('letter'));
-  wishForm.addEventListener('submit', () => completeStep('lantern'));
-  monthsGrid.addEventListener('click', (e) => {
-    if (e.target.closest('.month-card')) completeStep('blessing');
-  });
-  openWhenGrid.addEventListener('click', (e) => {
-    if (e.target.closest('.openwhen-card')) completeStep('note');
-  });
-
-  // Finale modal buttons
-  document.getElementById('btn-finale-share').addEventListener('click', () => {
-    finaleDialog.close();
-    openShareModal();
-  });
-
-  document.getElementById('btn-reset-journey').addEventListener('click', () => {
-    completedSteps.clear();
-    finaleShown = false;
-    saveJourney(completedSteps);
-    renderJourneyUI();
-    finaleDialog.close();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  });
-
-  renderJourneyUI();
+  }
 })();
