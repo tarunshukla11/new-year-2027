@@ -687,29 +687,125 @@
     openWhenGrid.appendChild(btn);
   });
 
-  /* ---------- 9. Send a Hug & Sparkle Burst ---------- */
+  /* ---------- 9. Send a Hug & Global Full-Screen Sparkle/Heart Burst ---------- */
+  const fxCanvas = document.getElementById('fx-canvas');
+  const fxCtx = fxCanvas ? fxCanvas.getContext('2d') : null;
+  const fxParticles = [];
+  let fxRaf = null;
+
+  function resizeFx() {
+    if (!fxCanvas || !fxCtx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    fxCanvas.width = Math.round(window.innerWidth * dpr);
+    fxCanvas.height = Math.round(window.innerHeight * dpr);
+    fxCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  resizeFx();
+  window.addEventListener('resize', resizeFx);
+
+  function drawHeartShape(c, x, y, size, color, alpha) {
+    c.save();
+    c.globalAlpha = alpha;
+    c.translate(x, y);
+    c.fillStyle = color;
+    c.beginPath();
+    c.moveTo(0, size * 0.35);
+    c.bezierCurveTo(-size, -size * 0.2, -size * 0.5, -size * 0.9, 0, -size * 0.32);
+    c.bezierCurveTo(size * 0.5, -size * 0.9, size, -size * 0.2, 0, size * 0.35);
+    c.fill();
+    c.restore();
+  }
+
+  function burstFx(originX, originY, count = 42) {
+    if (!fxCtx) return;
+    const colors = ['#f5d08a', '#e85a62', '#ff9aa2', '#fff8f0', '#ffd166', '#c8a2ff'];
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = 2.6 + Math.random() * 6.8;
+      fxParticles.push({
+        x: originX,
+        y: originY,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed - 2.6,
+        size: 5 + Math.random() * 7,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        life: 1,
+        decay: 0.011 + Math.random() * 0.01,
+        kind: i % 3 === 0 ? 'heart' : i % 3 === 1 ? 'spark' : 'dot',
+        rot: Math.random() * Math.PI
+      });
+    }
+    if (fxRaf === null) {
+      const tickFx = () => {
+        fxCtx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+        for (let i = fxParticles.length - 1; i >= 0; i--) {
+          const p = fxParticles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.14;
+          p.vx *= 0.985;
+          p.life -= p.decay;
+          if (p.life <= 0) {
+            fxParticles.splice(i, 1);
+            continue;
+          }
+          if (p.kind === 'heart') {
+            drawHeartShape(fxCtx, p.x, p.y, p.size * 1.4, p.color, p.life);
+          } else if (p.kind === 'spark') {
+            fxCtx.save();
+            fxCtx.globalAlpha = p.life;
+            fxCtx.translate(p.x, p.y);
+            fxCtx.rotate(p.rot);
+            fxCtx.fillStyle = p.color;
+            fxCtx.fillRect(-p.size * 0.6, -1.6, p.size * 1.2, 3.2);
+            fxCtx.fillRect(-1.6, -p.size * 0.6, 3.2, p.size * 1.2);
+            fxCtx.restore();
+          } else {
+            fxCtx.globalAlpha = p.life;
+            fxCtx.fillStyle = p.color;
+            fxCtx.beginPath();
+            fxCtx.arc(p.x, p.y, p.size * 0.45, 0, Math.PI * 2);
+            fxCtx.fill();
+            fxCtx.globalAlpha = 1;
+          }
+        }
+        if (fxParticles.length > 0) {
+          fxRaf = requestAnimationFrame(tickFx);
+        } else {
+          fxRaf = null;
+        }
+      };
+      fxRaf = requestAnimationFrame(tickFx);
+    }
+  }
+
   let hugs = 0;
   const hugCounterEl = document.getElementById('hug-counter');
 
-  function triggerHug(sourceLabel) {
+  function triggerHug(sourceLabel, buttonEl) {
     hugs += 1;
     playSparkleChime();
-    releaseLanternVisual('Sending a warm hug ♥');
+    if (buttonEl) {
+      const r = buttonEl.getBoundingClientRect();
+      burstFx(r.left + r.width / 2, r.top + r.height / 2, 52);
+    } else {
+      burstFx(window.innerWidth / 2, window.innerHeight * 0.45, 52);
+    }
+    setTimeout(() => burstFx(window.innerWidth * 0.28, window.innerHeight * 0.35, 32), 180);
+    setTimeout(() => burstFx(window.innerWidth * 0.72, window.innerHeight * 0.35, 32), 340);
     if (hugCounterEl) {
       const targetName = sender || 'your loved one';
       hugCounterEl.textContent =
         hugs === 1
-          ? `1 virtual hug sent back to ${targetName} ${sourceLabel} ♥`
-          : `${hugs} warm hugs glowing across the night sky ♥`;
+          ? `1 virtual hug & sparkle sent back to ${targetName} ${sourceLabel} ♥`
+          : `${hugs} warm hugs & sparkles bursting across the sky ♥`;
     }
   }
 
-  document.getElementById('btn-spark-hug').addEventListener('click', () => triggerHug('from your letter'));
-  document.getElementById('btn-toast-hug').addEventListener('click', () => {
-    triggerHug('for 2027');
-    launchFireworkSalvo(3);
-    ensureLoop();
-  });
+  const sparkHugBtn = document.getElementById('btn-spark-hug');
+  const toastHugBtn = document.getElementById('btn-toast-hug');
+  sparkHugBtn.addEventListener('click', () => triggerHug('from your letter', sparkHugBtn));
+  toastHugBtn.addEventListener('click', () => triggerHug('for 2027', toastHugBtn));
 
   /* ---------- 10. Personalize & Share Link Modal ---------- */
   const shareDialog = document.getElementById('share-dialog');
@@ -818,8 +914,6 @@
   }
 
   /* ---------- 13. Open-Source Lottie JSON Animations ---------- */
-  let finaleLottieAnim = null;
-
   function initLottieAnimations() {
     if (!window.lottie) return;
 
@@ -832,17 +926,6 @@
         path: 'animations/sparkles.json'
       });
     });
-
-    const finaleContainer = document.getElementById('finale-heart-lottie');
-    if (finaleContainer) {
-      finaleLottieAnim = window.lottie.loadAnimation({
-        container: finaleContainer,
-        renderer: 'svg',
-        loop: true,
-        autoplay: true,
-        path: 'animations/heart_pulse.json'
-      });
-    }
   }
 
   window.addEventListener('load', initLottieAnimations);
@@ -879,8 +962,10 @@
         initSkyParticles();
         ensureLoop();
       }
-      if (nextIdx === 5 && finaleLottieAnim) {
-        finaleLottieAnim.play();
+      if (nextIdx === 5) {
+        setTimeout(() => {
+          burstFx(window.innerWidth * 0.5, window.innerHeight * 0.34, 48);
+        }, 250);
       }
 
       isTransitioning = false;
