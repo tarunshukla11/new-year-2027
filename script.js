@@ -476,25 +476,30 @@
     ensureLoop();
   });
 
-  document.getElementById('btn-fireworks').addEventListener('click', () => {
-    launchFireworkSalvo(5);
-    playSparkleChime();
-    ensureLoop();
-  });
-
-  const previewBtn = document.getElementById('btn-preview-midnight');
-  previewBtn.addEventListener('click', () => {
-    previewingMidnight = !previewingMidnight;
-    previewBtn.textContent = previewingMidnight ? 'Back to countdown' : 'Preview 2027';
-    if (previewingMidnight) {
-      launchFireworkSalvo(7);
+  const fireworksBtn = document.getElementById('btn-fireworks');
+  if (fireworksBtn) {
+    fireworksBtn.addEventListener('click', () => {
+      launchFireworkSalvo(5);
       playSparkleChime();
       ensureLoop();
-    } else {
-      midnightBanner.hidden = true;
-    }
-    updateCountdown();
-  });
+    });
+  }
+
+  const previewBtn = document.getElementById('btn-preview-midnight');
+  if (previewBtn) {
+    previewBtn.addEventListener('click', () => {
+      previewingMidnight = !previewingMidnight;
+      previewBtn.textContent = previewingMidnight ? 'Back to countdown' : 'Preview 2027';
+      if (previewingMidnight) {
+        launchFireworkSalvo(7);
+        playSparkleChime();
+        ensureLoop();
+      } else {
+        midnightBanner.hidden = true;
+      }
+      updateCountdown();
+    });
+  }
 
   /* ---------- 6. Wax-Sealed Personal Letter ---------- */
   const envelopeToggle = document.getElementById('envelope-toggle');
@@ -988,5 +993,86 @@
       e.preventDefault();
       goToScene(0);
     });
+  }
+
+  /* ---------- 15. Persistent Ambient Starfield & Floating Dust (Every Page) ---------- */
+  const ambientCanvas = document.getElementById('ambient-canvas');
+  const ambientCtx = ambientCanvas ? ambientCanvas.getContext('2d') : null;
+  const ambientStars = [];
+  const ambientMotes = [];
+
+  function resizeAmbient() {
+    if (!ambientCanvas || !ambientCtx) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ambientCanvas.width = Math.round(w * dpr);
+    ambientCanvas.height = Math.round(h * dpr);
+    ambientCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+    ambientStars.length = 0;
+    const sCount = Math.min(75, Math.max(36, Math.floor(w / 22)));
+    for (let i = 0; i < sCount; i++) {
+      ambientStars.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 1.6 + 0.5,
+        phase: Math.random() * Math.PI * 2,
+        speed: 0.008 + Math.random() * 0.018
+      });
+    }
+
+    ambientMotes.length = 0;
+    const mCount = Math.min(34, Math.max(16, Math.floor(w / 42)));
+    for (let i = 0; i < mCount; i++) {
+      ambientMotes.push({
+        x: Math.random() * w,
+        y: Math.random() * h,
+        r: Math.random() * 2.4 + 0.9,
+        vx: -0.18 + Math.random() * 0.36,
+        vy: -0.15 - Math.random() * 0.32,
+        color: i % 2 === 0 ? 'rgba(245, 208, 138, 0.34)' : 'rgba(232, 165, 180, 0.30)'
+      });
+    }
+  }
+
+  function animateAmbient() {
+    if (!ambientCtx) return;
+    const w = window.innerWidth;
+    const h = window.innerHeight;
+    ambientCtx.clearRect(0, 0, w, h);
+
+    for (const s of ambientStars) {
+      s.phase += s.speed;
+      ambientCtx.globalAlpha = 0.22 + 0.65 * Math.abs(Math.sin(s.phase));
+      ambientCtx.fillStyle = '#fff8f0';
+      ambientCtx.beginPath();
+      ambientCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+      ambientCtx.fill();
+    }
+
+    ambientCtx.globalAlpha = 1;
+    for (const m of ambientMotes) {
+      m.x += m.vx;
+      m.y += m.vy;
+      if (m.y < -12) {
+        m.y = h + 12;
+        m.x = Math.random() * w;
+      }
+      if (m.x < -12) m.x = w + 12;
+      if (m.x > w + 12) m.x = -12;
+      ambientCtx.fillStyle = m.color;
+      ambientCtx.beginPath();
+      ambientCtx.arc(m.x, m.y, m.r, 0, Math.PI * 2);
+      ambientCtx.fill();
+    }
+
+    requestAnimationFrame(animateAmbient);
+  }
+
+  if (ambientCanvas && ambientCtx) {
+    resizeAmbient();
+    window.addEventListener('resize', resizeAmbient);
+    requestAnimationFrame(animateAmbient);
   }
 })();
