@@ -19,12 +19,17 @@
   const letterBodyEl = document.getElementById('letter-body');
   const envelopeSubEl = document.getElementById('envelope-sub');
 
+  const formatName = (name) =>
+    name ? name.replace(/\b\w/g, (ch) => ch.toUpperCase()) : '';
+
   function applyPersonalization() {
-    if (recipient) {
-      document.title = `Happy New Year 2027, ${recipient} ✨`;
-      heroForEl.textContent = `For you, ${recipient} ✨`;
-      salutationEl.textContent = `Dearest ${recipient},`;
-      envelopeSubEl.textContent = `Sealed just for ${recipient}`;
+    const displayTo = formatName(recipient);
+    const displayFrom = formatName(sender);
+    if (displayTo) {
+      document.title = `Happy New Year 2027, ${displayTo} ✨`;
+      heroForEl.textContent = `For you, ${displayTo}`;
+      salutationEl.textContent = `Dearest ${displayTo},`;
+      envelopeSubEl.textContent = `Sealed just for ${displayTo}`;
     } else {
       document.title = 'Happy New Year 2027 ✨';
       heroForEl.textContent = 'Made with love for you';
@@ -32,8 +37,8 @@
       envelopeSubEl.textContent = 'A personal wish for 2027';
     }
 
-    if (sender) {
-      signatureEl.textContent = `${sender} ♥`;
+    if (displayFrom) {
+      signatureEl.textContent = `${displayFrom} ♥`;
     } else {
       signatureEl.textContent = 'Always cheering for you ♥';
     }
@@ -300,17 +305,17 @@
         y: Math.random() * (ch * 0.72),
         r: Math.random() * 1.8 + 0.5,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.008 + Math.random() * 0.02
+        speed: 0.004 + Math.random() * 0.01
       });
     }
-    const snowCount = Math.min(55, Math.max(24, Math.floor(cw / 26)));
+    const snowCount = Math.min(50, Math.max(22, Math.floor(cw / 28)));
     for (let i = 0; i < snowCount; i++) {
       snow.push({
         x: Math.random() * cw,
         y: Math.random() * ch,
         r: Math.random() * 2.1 + 0.7,
-        vx: -0.35 + Math.random() * 0.5,
-        vy: 0.35 + Math.random() * 0.75,
+        vx: -0.18 + Math.random() * 0.28,
+        vy: 0.18 + Math.random() * 0.42,
         alpha: 0.25 + Math.random() * 0.5
       });
     }
@@ -386,17 +391,17 @@
       ctx.fill();
     }
 
-    // Shooting stars (graceful streaks across twilight sky)
+    // Shooting stars (graceful slow streaks across twilight sky)
     if (!motionPaused) {
       shootingTimer += 1;
-      if (shootingTimer > 210 && Math.random() < 0.025) {
+      if (shootingTimer > 340 && Math.random() < 0.015) {
         shootingTimer = 0;
         shootingStars.push({
           x: Math.random() * cw * 0.85,
           y: Math.random() * ch * 0.28,
-          vx: 5.5 + Math.random() * 3.5,
-          vy: 2.2 + Math.random() * 1.6,
-          len: 55 + Math.random() * 55,
+          vx: 3.1 + Math.random() * 1.8,
+          vy: 1.2 + Math.random() * 0.9,
+          len: 52 + Math.random() * 48,
           life: 1
         });
       }
@@ -406,7 +411,7 @@
       if (!motionPaused) {
         sh.x += sh.vx;
         sh.y += sh.vy;
-        sh.life -= 0.018;
+        sh.life -= 0.01;
       }
       if (sh.life <= 0) {
         shootingStars.splice(i, 1);
@@ -483,26 +488,26 @@
 
     heroFireworks = new FireworksCtor(container, {
       autoresize: true,
-      opacity: 0.62,
-      acceleration: 1.03,
-      friction: 0.97,
-      gravity: 1.35,
-      particles: 65,
+      opacity: 0.58,
+      acceleration: 1.015,
+      friction: 0.975,
+      gravity: 0.85,
+      particles: 58,
       traceLength: 3,
-      traceSpeed: 9,
+      traceSpeed: 5,
       explosion: 5,
-      intensity: 16,
-      flickering: 45,
+      intensity: 8,
+      flickering: 38,
       lineStyle: 'round',
       hue: { min: 0, max: 52 },
-      delay: { min: 32, max: 62 },
-      rocketsPoint: { min: 25, max: 75 },
+      delay: { min: 65, max: 115 },
+      rocketsPoint: { min: 24, max: 76 },
       lineWidth: {
-        explosion: { min: 1.2, max: 3 },
-        trace: { min: 0.8, max: 1.6 }
+        explosion: { min: 1.2, max: 2.8 },
+        trace: { min: 0.8, max: 1.5 }
       },
       brightness: { min: 55, max: 90 },
-      decay: { min: 0.015, max: 0.03 },
+      decay: { min: 0.009, max: 0.017 },
       mouse: { click: false, move: false, max: 2 }
     });
     heroFireworks.start();
@@ -1065,19 +1070,19 @@
         y: Math.random() * h,
         r: Math.random() * 1.6 + 0.5,
         phase: Math.random() * Math.PI * 2,
-        speed: 0.008 + Math.random() * 0.018
+        speed: 0.004 + Math.random() * 0.009
       });
     }
 
     ambientMotes.length = 0;
-    const mCount = Math.min(34, Math.max(16, Math.floor(w / 42)));
+    const mCount = Math.min(30, Math.max(14, Math.floor(w / 46)));
     for (let i = 0; i < mCount; i++) {
       ambientMotes.push({
         x: Math.random() * w,
         y: Math.random() * h,
         r: Math.random() * 2.4 + 0.9,
-        vx: -0.18 + Math.random() * 0.36,
-        vy: -0.15 - Math.random() * 0.32,
+        vx: -0.09 + Math.random() * 0.18,
+        vy: -0.08 - Math.random() * 0.16,
         color: i % 2 === 0 ? 'rgba(245, 208, 138, 0.34)' : 'rgba(232, 165, 180, 0.30)'
       });
     }
