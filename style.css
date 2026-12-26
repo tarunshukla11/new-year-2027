@@ -513,10 +513,26 @@ body {
   transform: translateY(-1px);
 }
 
-.tap-hint {
-  margin: 14px 0 0;
-  font-size: 0.75rem;
-  color: rgba(236, 227, 240, 0.62);
+.guide-hint {
+  margin: 14px auto 0;
+  max-width: 90%;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(20, 18, 35, 0.44);
+  border: 1px solid rgba(255, 248, 240, 0.14);
+  font-size: 0.78rem;
+  line-height: 1.4;
+  color: rgba(244, 236, 246, 0.88);
+}
+
+.section-subtitle strong {
+  color: #fff2d1;
+  font-weight: 700;
+}
+
+.gift-dialog {
+  max-height: 86dvh;
+  overflow-y: auto;
 }
 
 /* Layered SVG Landscape anchored at bottom of hero */
@@ -1273,72 +1289,139 @@ main,
 
 @media (max-width: 600px) {
   .topbar {
-    padding: max(12px, env(safe-area-inset-top)) 14px 10px;
+    padding: max(10px, env(safe-area-inset-top)) 12px 10px;
+    gap: 8px;
+  }
+
+  .brand-mark {
+    padding: 7px 11px;
+    font-size: 0.82rem;
+  }
+
+  .pill-btn {
+    padding: 7px 11px;
+    font-size: 0.76rem;
+    min-height: 36px;
   }
 
   .hero {
-    padding: 82px 14px clamp(150px, 26vh, 210px);
+    padding: 72px 14px clamp(136px, 24vh, 185px);
+    justify-content: center;
   }
 
   .hero-for-row {
     padding: 7px 16px;
     gap: 6px;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
   }
 
   .hero-for-row .hero-for {
-    font-size: clamp(1.7rem, 7.2vw, 2.35rem);
+    font-size: clamp(1.6rem, 6.8vw, 2.2rem);
   }
 
   .title-happy {
-    font-size: clamp(2rem, 9.5vw, 2.8rem);
+    font-size: clamp(1.85rem, 8.8vw, 2.6rem);
   }
 
   .title-newyear {
-    font-size: clamp(1.35rem, 6.2vw, 1.95rem);
-    padding: 5px 14px 4px;
+    font-size: clamp(1.25rem, 5.8vw, 1.8rem);
+    padding: 4px 12px 3px;
   }
 
   .title-year {
-    font-size: clamp(2.55rem, 12vw, 3.6rem);
+    font-size: clamp(2.35rem, 11vw, 3.35rem);
   }
 
   .countdown {
-    gap: 10px;
-    margin-top: 20px;
+    gap: 8px;
+    margin-top: 16px;
   }
 
   .time-unit {
-    min-width: 48px;
+    min-width: 46px;
   }
 
   .time-value {
-    font-size: clamp(1.85rem, 8vw, 2.4rem);
+    font-size: clamp(1.7rem, 7.6vw, 2.25rem);
   }
 
   .time-label {
-    font-size: 0.62rem;
-    letter-spacing: 0.1em;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  .tz-note {
+    font-size: 0.72rem;
+    margin-top: 8px;
+  }
+
+  .hero-cta-row {
+    margin-top: 18px;
+  }
+
+  .guide-hint {
+    font-size: 0.72rem;
+    margin-top: 10px;
   }
 
   .landscape-svg {
-    height: clamp(185px, 32vh, 280px);
+    height: clamp(160px, 28vh, 240px);
   }
 
   .btn-primary,
   .btn-ghost,
   .btn-soft,
   .btn-whatsapp {
-    min-height: 44px;
+    min-height: 46px;
+    font-size: 0.92rem;
   }
 
   .section {
-    padding: 86px 16px 56px;
+    padding: 78px 16px 48px;
+  }
+
+  .section-title {
+    font-size: clamp(1.75rem, 7.2vw, 2.25rem);
+  }
+
+  .section-subtitle {
+    font-size: 0.94rem;
+    line-height: 1.55;
+  }
+
+  .envelope-card {
+    padding: 42px 20px 28px;
+    min-height: 196px;
+  }
+
+  .letter-paper {
+    padding: 24px 20px;
+    font-size: 1.12rem;
+    line-height: 1.7;
+  }
+
+  .letter-actions {
+    flex-direction: column;
+  }
+
+  .letter-actions button {
+    width: 100%;
+  }
+
+  .wish-input,
+  .field input,
+  .field textarea,
+  .share-preview input {
+    font-size: 16px;
   }
 
   .months-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 10px;
+  }
+
+  .month-card {
+    padding: 16px 14px;
   }
 
   .openwhen-grid {
