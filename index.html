@@ -14,9 +14,11 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css?v=5" />
+  <link rel="stylesheet" href="style.css?v=6" />
   <!-- Open-source Lottie Web renderer (MIT License) for JSON vector animations -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+  <!-- Open-source fireworks-js (MIT License) by crashmax-dev -->
+  <script defer src="https://cdn.jsdelivr.net/npm/fireworks-js@2.10.8/dist/index.umd.js"></script>
 </head>
 <body>
   <!-- Persistent animated ambient background (aurora orbs + drifting stars/snow on EVERY page) -->
@@ -59,8 +61,11 @@
          (Inspired by user's uploaded twilight illustration)
          ===================================================== -->
     <section class="hero gift-scene is-active-scene" id="hero" data-scene="0" aria-label="Countdown to New Year 2027">
-      <!-- Dynamic snow, twinkling stars & interactive fireworks canvas -->
+      <!-- Dynamic snow, twinkling stars & shooting stars canvas -->
       <canvas id="sky-canvas" class="sky-canvas" aria-hidden="true"></canvas>
+
+      <!-- Real physics fireworks by crashmax-dev/fireworks-js (behind mountains & text) -->
+      <div id="fireworks-layer" class="fireworks-layer" aria-hidden="true"></div>
 
       <!-- Glowing crescent moon -->
       <div class="moon-wrap" aria-hidden="true">
@@ -442,6 +447,6 @@
     </div>
   </dialog>
 
-  <script src="script.js?v=5"></script>
+  <script src="script.js?v=6"></script>
 </body>
 </html>
