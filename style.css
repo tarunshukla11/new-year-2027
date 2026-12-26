@@ -1259,259 +1259,64 @@ body {
   to { opacity: 1; transform: scale(1.12); }
 }
 
-/* Step Cue Pill inside each section */
-.step-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin: 0 auto 12px;
-  padding: 5px 14px;
-  border-radius: 999px;
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  border: 1px solid rgba(255, 248, 240, 0.18);
-  background: rgba(255, 255, 255, 0.05);
-  color: var(--ink-muted);
-  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-}
-
-.step-cue.is-active {
-  background: rgba(245, 208, 138, 0.16);
-  border-color: rgba(245, 208, 138, 0.65);
-  color: #fff2d1;
-  box-shadow: 0 0 24px rgba(245, 208, 138, 0.25);
-}
-
-.step-cue.is-done {
-  background: rgba(74, 210, 128, 0.14);
-  border-color: rgba(114, 232, 158, 0.45);
-  color: #c7f9d7;
-}
-
-/* Subtle highlight ring on the current active section card */
-.is-next-target .envelope-card,
-.is-next-target .wish-input {
-  border-color: rgba(245, 208, 138, 0.68);
-  box-shadow: 0 0 0 3px rgba(245, 208, 138, 0.15), var(--shadow-soft);
-}
-
 /* ==========================================================================
-   Floating Guided Journey Dock (Bottom Pill)
+   Clean One-Page-at-a-Time Chapter Flow (No Roadmap Bar!)
    ========================================================================== */
-.journey-dock {
-  position: fixed;
-  bottom: 16px;
-  left: 50%;
-  translate: -50% 0;
-  z-index: 60;
-  width: min(94vw, 560px);
-  padding: 10px 14px 12px;
-  border-radius: 20px;
-  border: 1px solid rgba(255, 240, 224, 0.2);
-  background: rgba(20, 17, 34, 0.86);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.5);
+.gift-scene[hidden] {
+  display: none !important;
 }
 
-.journey-bar-wrap {
-  width: 100%;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.1);
-  overflow: hidden;
-  margin-bottom: 9px;
-}
-
-.journey-bar-fill {
-  height: 100%;
-  width: 0%;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--accent-coral), var(--accent-gold));
-  transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.journey-row {
+.gift-scene {
+  min-height: 100svh;
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
+  flex-direction: column;
+  justify-content: center;
 }
 
-.journey-status {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  min-width: 0;
-  flex: 1;
+.gift-scene.is-active-scene {
+  animation: sceneFadeIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.journey-count {
-  padding: 2px 8px;
-  border-radius: 999px;
-  background: rgba(245, 208, 138, 0.18);
-  color: var(--accent-gold);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 800;
-  flex-shrink: 0;
+.gift-scene.is-leaving-scene {
+  animation: sceneFadeOut 0.3s ease-in both;
+  pointer-events: none;
 }
 
-.journey-label {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: var(--ink-white);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.journey-steps {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-shrink: 0;
-}
-
-.j-dot {
-  width: 26px;
-  height: 26px;
-  border-radius: 50%;
-  border: 1px solid rgba(255, 248, 240, 0.24);
-  background: rgba(255, 255, 255, 0.06);
-  color: var(--ink-muted);
-  font-family: var(--font-display);
-  font-size: 0.72rem;
-  font-weight: 700;
-  cursor: pointer;
-  display: grid;
-  place-items: center;
-  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-
-.j-dot:hover {
-  transform: scale(1.1);
-}
-
-.j-dot.is-current {
-  border-color: var(--accent-gold);
-  background: rgba(245, 208, 138, 0.22);
-  color: #fff6dc;
-  box-shadow: 0 0 14px rgba(245, 208, 138, 0.45);
-}
-
-.j-dot.is-done {
-  border-color: #7ee8a3;
-  background: rgba(58, 186, 108, 0.3);
-  color: #e9fff0;
-}
-
-.journey-next-btn {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 0;
-  background: var(--accent-coral);
-  color: #fff;
-  font-family: var(--font-body);
-  font-size: 0.76rem;
-  font-weight: 700;
-  cursor: pointer;
-  flex-shrink: 0;
-  transition: transform 0.2s ease, background-color 0.2s ease;
-}
-
-.journey-next-btn:hover {
-  transform: translateY(-1px);
-  background: #f0666e;
-}
-
-/* ==========================================================================
-   Step Completion Celebration Toast
-   ========================================================================== */
-.step-toast {
-  position: fixed;
-  top: 72px;
-  left: 50%;
-  translate: -50% 0;
-  z-index: 80;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 14px 10px 10px;
-  max-width: min(92vw, 440px);
-  border-radius: 999px;
-  border: 1px solid rgba(245, 208, 138, 0.5);
-  background: rgba(24, 20, 40, 0.94);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
-}
-
-.step-toast[hidden] {
-  display: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .step-toast:not([hidden]) {
-    animation: toastDrop 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+@keyframes sceneFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
-@keyframes toastDrop {
-  from { opacity: 0; transform: translateY(-14px) scale(0.95); }
-  to { opacity: 1; transform: translateY(0) scale(1); }
+@keyframes sceneFadeOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.985);
+  }
 }
 
-.step-toast-lottie {
-  width: 44px;
-  height: 44px;
-  flex: 0 0 44px;
-}
-
-.step-toast-text {
+.scene-nav {
+  margin-top: 34px;
   display: flex;
-  flex-direction: column;
-  line-height: 1.25;
-}
-
-.step-toast-text strong {
-  font-size: 0.86rem;
-  color: var(--accent-gold);
-}
-
-.step-toast-text span {
-  font-size: 0.78rem;
-  color: var(--ink-soft);
-}
-
-.step-toast-cta {
-  padding: 6px 12px;
-  border-radius: 999px;
-  border: 0;
-  background: var(--ink-white);
-  color: var(--deep-night);
-  font-family: var(--font-body);
-  font-size: 0.76rem;
-  font-weight: 800;
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-/* Grand Finale Modal */
-.finale-inner {
-  text-align: center;
-}
-
-.finale-inner .dialog-title {
-  margin-right: 0;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
 }
 
 .finale-lottie-stage {
   display: flex;
   justify-content: center;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .finale-lottie {
@@ -1519,19 +1324,6 @@ body {
   height: 112px;
 }
 
-.finale-actions {
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 10px;
-}
-
-/* Extra bottom clearance so footer never hides behind journey dock */
 .site-footer {
-  padding-bottom: 104px;
-}
-
-@media (max-width: 600px) {
-  .journey-steps {
-    display: none;
-  }
+  padding-bottom: 40px;
 }
