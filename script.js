@@ -340,6 +340,10 @@
   }
 
   function launchFireworkSalvo(count = 4) {
+    if (heroFireworks && typeof heroFireworks.launch === 'function') {
+      heroFireworks.launch(count);
+      return;
+    }
     for (let i = 0; i < count; i++) {
       setTimeout(() => {
         const fx = cw * (0.16 + Math.random() * 0.68);
@@ -468,12 +472,55 @@
     drawSkyFrame();
   });
 
-  // Tap anywhere in hero sky to spark fireworks
+  /* ---------- 5b. Real Physics Fireworks (crashmax-dev/fireworks-js) ---------- */
+  let heroFireworks = null;
+
+  function initFireworksJs() {
+    const container = document.getElementById('fireworks-layer');
+    if (!container || !window.Fireworks) return;
+    const FireworksCtor = window.Fireworks.default || window.Fireworks.Fireworks || window.Fireworks;
+    if (typeof FireworksCtor !== 'function') return;
+
+    heroFireworks = new FireworksCtor(container, {
+      autoresize: true,
+      opacity: 0.62,
+      acceleration: 1.03,
+      friction: 0.97,
+      gravity: 1.35,
+      particles: 65,
+      traceLength: 3,
+      traceSpeed: 9,
+      explosion: 5,
+      intensity: 16,
+      flickering: 45,
+      lineStyle: 'round',
+      hue: { min: 0, max: 52 },
+      delay: { min: 32, max: 62 },
+      rocketsPoint: { min: 25, max: 75 },
+      lineWidth: {
+        explosion: { min: 1.2, max: 3 },
+        trace: { min: 0.8, max: 1.6 }
+      },
+      brightness: { min: 55, max: 90 },
+      decay: { min: 0.015, max: 0.03 },
+      mouse: { click: false, move: false, max: 2 }
+    });
+    heroFireworks.start();
+  }
+
+  window.addEventListener('load', initFireworksJs);
+
+  // Tap anywhere in hero sky to launch real fireworks-js rockets!
   heroEl.addEventListener('click', (event) => {
     if (event.target.closest('a, button, dialog')) return;
-    const rect = heroEl.getBoundingClientRect();
-    spawnFirework(event.clientX - rect.left, event.clientY - rect.top);
-    ensureLoop();
+    if (heroFireworks && typeof heroFireworks.launch === 'function') {
+      heroFireworks.launch(2);
+    } else {
+      const rect = heroEl.getBoundingClientRect();
+      spawnFirework(event.clientX - rect.left, event.clientY - rect.top);
+      ensureLoop();
+    }
+    if (audioEnabled) playNote(520 + Math.random() * 240, 0, 0.7, 0.025);
   });
 
   const fireworksBtn = document.getElementById('btn-fireworks');
