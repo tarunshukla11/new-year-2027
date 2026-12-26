@@ -14,12 +14,16 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="style.css?v=4" />
   <!-- Open-source Lottie Web renderer (MIT License) for JSON vector animations -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
 </head>
 <body>
-  <!-- Skip link for keyboard accessibility -->
+  <!-- Fixed full-screen celebration FX canvas (sparkles, hearts & confetti on EVERY page) -->
+  <canvas id="fx-canvas" class="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Floating wish lanterns layer -->
+  <div id="lantern-sky" class="lantern-sky" aria-hidden="true"></div>
   <a class="skip-link" href="#letter-section">Skip to your New Year letter</a>
 
   <!-- Top floating toolbar -->
@@ -49,9 +53,6 @@
     <section class="hero gift-scene is-active-scene" id="hero" data-scene="0" aria-label="Countdown to New Year 2027">
       <!-- Dynamic snow, twinkling stars & interactive fireworks canvas -->
       <canvas id="sky-canvas" class="sky-canvas" aria-hidden="true"></canvas>
-
-      <!-- Floating wish lanterns layer -->
-      <div id="lantern-sky" class="lantern-sky" aria-hidden="true"></div>
 
       <!-- Glowing crescent moon -->
       <div class="moon-wrap" aria-hidden="true">
@@ -326,8 +327,20 @@
     <section class="section toast-section gift-scene" id="toast-section" aria-labelledby="toast-heading" data-scene="5" hidden>
       <div class="container">
         <div class="toast-card">
-          <div class="finale-lottie-stage">
-            <div class="finale-lottie" id="finale-heart-lottie" aria-hidden="true"></div>
+          <div class="finale-heart-stage" aria-hidden="true">
+            <span class="heart-ring"></span>
+            <span class="heart-ring heart-ring--delay"></span>
+            <svg class="heart-svg" viewBox="0 0 64 60" width="74" height="70">
+              <defs>
+                <linearGradient id="heartGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ff8a92" />
+                  <stop offset="55%" stop-color="#e85a62" />
+                  <stop offset="100%" stop-color="#c43843" />
+                </linearGradient>
+              </defs>
+              <path fill="url(#heartGrad)"
+                d="M32 54.5C30.4 53.1 6 35.6 6 19.6 6 10.9 12.9 4.5 21.1 4.5c4.7 0 8.8 2.2 10.9 5.8 2.1-3.6 6.2-5.8 10.9-5.8 8.2 0 15.1 6.4 15.1 15.1 0 16-24.4 33.5-26 34.9z" />
+            </svg>
           </div>
           <p class="eyebrow">A quiet toast</p>
           <h2 id="toast-heading" class="section-title">Thank you for being part of 2026</h2>
@@ -431,6 +444,6 @@
     </div>
   </dialog>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
