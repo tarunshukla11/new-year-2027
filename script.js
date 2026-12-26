@@ -5,13 +5,42 @@
 (() => {
   'use strict';
 
-  /* ---------- 1. Personalization from URL params (safe textContent) ---------- */
+  /* ---------- 1. Private Encoded Personalization (?g=<token>, backwards compatible with ?to=) ---------- */
   const params = new URLSearchParams(window.location.search);
   const sanitize = (str, max = 260) => (str || '').trim().slice(0, max);
 
-  let recipient = sanitize(params.get('to'), 40);
-  let sender = sanitize(params.get('from'), 40);
-  let customNote = sanitize(params.get('note'), 260);
+  function encodeGiftToken(data) {
+    try {
+      const json = JSON.stringify(data);
+      const bytes = new TextEncoder().encode(json);
+      let bin = '';
+      bytes.forEach((b) => { bin += String.fromCharCode(b); });
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    } catch {
+      return '';
+    }
+  }
+
+  function decodeGiftToken(token) {
+    try {
+      let b64 = token.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = Uint8Array.from(bin, (ch) => ch.charCodeAt(0));
+      const json = new TextDecoder().decode(bytes);
+      const obj = JSON.parse(json);
+      return obj && typeof obj === 'object' ? obj : null;
+    } catch {
+      return null;
+    }
+  }
+
+  const encodedParam = params.get('g');
+  const decoded = encodedParam ? decodeGiftToken(encodedParam) : null;
+
+  let recipient = sanitize((decoded && decoded.t) || params.get('to'), 40);
+  let sender = sanitize((decoded && decoded.f) || params.get('from'), 40);
+  let customNote = sanitize((decoded && decoded.n) || params.get('note'), 260);
 
   const heroForEl = document.getElementById('hero-for');
   const salutationEl = document.getElementById('letter-salutation');
@@ -561,9 +590,12 @@
   function setLetterOpen(open) {
     envelopeToggle.setAttribute('aria-expanded', String(open));
     letterPaper.hidden = !open;
-    envelopeLabel.textContent = open ? 'Letter opened ✨' : 'Tap to break the seal';
+    envelopeLabel.textContent = open ? 'Letter opened ✨' : 'Tap here to open your letter';
     if (open) {
       playSparkleChime();
+      setTimeout(() => {
+        letterPaper.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 80);
     }
   }
 
@@ -572,13 +604,9 @@
     setLetterOpen(!isOpen);
   });
 
-  /* ---------- 7. Release Wish Lanterns (saved locally) ---------- */
-  const WISH_KEY = 'ny2027_wishes';
-  const defaultWishes = [
-    'Peaceful mornings & deep rest',
-    'More laughs with the people I love',
-    'Courage to chase one big dream'
-  ];
+  /* ---------- 7. Release Wish Lanterns (private to each device) ---------- */
+  const WISH_KEY = 'ny2027_wishes_private';
+  const defaultWishes = [];
 
   const wishForm = document.getElementById('wish-form');
   const wishInput = document.getElementById('wish-input');
@@ -875,25 +903,31 @@
 
   function buildShareUrl() {
     const base = `${window.location.origin}${window.location.pathname}`;
-    const q = new URLSearchParams();
-    if (inputTo.value.trim()) q.set('to', inputTo.value.trim());
-    if (inputFrom.value.trim()) q.set('from', inputFrom.value.trim());
-    if (inputNote.value.trim()) q.set('note', inputNote.value.trim());
-    const qs = q.toString();
-    const url = qs ? `${base}?${qs}` : base;
+    const t = inputTo.value.trim();
+    const f = inputFrom.value.trim();
+    const n = inputNote.value.trim();
+    let url = base;
+    if (t || f || n) {
+      const payload = {};
+      if (t) payload.t = t;
+      if (f) payload.f = f;
+      if (n) payload.n = n;
+      const token = encodeGiftToken(payload);
+      if (token) url = `${base}?g=${token}`;
+    }
     shareUrlEl.value = url;
 
-    const toName = inputTo.value.trim();
-    const msg = toName
-      ? `Hey ${toName}! I made a special New Year 2027 countdown & gift page just for you ✨ Open it here: ${url}`
-      : `I made a special New Year 2027 countdown & gift page for you ✨ Open it here: ${url}`;
+    const msg = t
+      ? `Hey ${t}! I made a private New Year 2027 gift & countdown just for you ✨ Open it here: ${url}`
+      : `I made a private New Year 2027 gift & countdown just for you ✨ Open it here: ${url}`;
     btnWhatsapp.href = `https://wa.me/?text=${encodeURIComponent(msg)}`;
   }
 
   function openShareModal() {
-    inputTo.value = recipient;
-    inputFrom.value = sender;
-    inputNote.value = customNote;
+    // Always start with clean empty fields so nobody ever sees someone else's private note
+    inputTo.value = '';
+    inputFrom.value = '';
+    inputNote.value = '';
     copyStatus.textContent = '';
     buildShareUrl();
     shareDialog.showModal();
