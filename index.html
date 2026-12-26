@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy New Year 2027 ✨</title>
+  <meta name="description" content="A heartfelt interactive New Year 2027 countdown and gift page to share with the people you love." />
+  <meta name="theme-color" content="#3b394d" />
+  <meta property="og:title" content="Happy New Year 2027 ✨" />
+  <meta property="og:description" content="Someone made this New Year 2027 countdown & gift page just for you. Open it for wishes, sealed notes, and fireworks." />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Montserrat:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Skip link for keyboard accessibility -->
+  <a class="skip-link" href="#letter-section">Skip to your New Year letter</a>
+
+  <!-- Top floating toolbar -->
+  <header class="topbar" aria-label="Page controls">
+    <a class="brand-mark" href="#hero">
+      <span class="brand-dot" aria-hidden="true"></span>
+      <span>2027</span>
+    </a>
+
+    <nav class="topbar-actions" aria-label="Quick actions">
+      <button type="button" class="pill-btn" id="toggle-motion" title="Pause or resume sky animations">
+        <span class="icon" id="motion-icon" aria-hidden="true">⏸</span>
+        <span class="label" id="motion-label">Pause sky</span>
+      </button>
+      <button type="button" class="pill-btn" id="toggle-audio" title="Play or mute gentle chimes">
+        <span class="icon" id="audio-icon" aria-hidden="true">♪</span>
+        <span class="label" id="audio-label">Sound off</span>
+      </button>
+      <button type="button" class="pill-btn pill-btn--accent" id="open-share">
+        <span class="icon" aria-hidden="true">✉</span>
+        <span class="label">Personalize</span>
+      </button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- =====================================================
+         HERO: Twilight Mountain & Pine Forest Countdown
+         (Inspired by user's uploaded twilight illustration)
+         ===================================================== -->
+    <section class="hero" id="hero" aria-label="Countdown to New Year 2027">
+      <!-- Dynamic snow, twinkling stars & interactive fireworks canvas -->
+      <canvas id="sky-canvas" class="sky-canvas" aria-hidden="true"></canvas>
+
+      <!-- Floating wish lanterns layer -->
+      <div id="lantern-sky" class="lantern-sky" aria-hidden="true"></div>
+
+      <!-- Glowing crescent moon -->
+      <div class="moon-wrap" aria-hidden="true">
+        <svg class="moon-svg" viewBox="0 0 120 120" width="92" height="92">
+          <defs>
+            <filter id="moonGlow" x="-40%" y="-40%" width="180%" height="180%">
+              <feGaussianBlur stdDeviation="5" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+          <path filter="url(#moonGlow)" fill="#fff8f0"
+            d="M72 18c18 14 21 41 6 60-14 18-40 23-59 10 21 2 41-8 50-26 9-17 7-34 3-44z" />
+        </svg>
+      </div>
+
+      <!-- Center Typography & Live Countdown -->
+      <div class="hero-content">
+        <p class="hero-for" id="hero-for">Made with love for you</p>
+
+        <h1 class="hero-title">
+          <span class="title-happy">HAPPY</span>
+          <span class="title-newyear">NEW YEAR</span>
+          <span class="title-year">2027</span>
+        </h1>
+
+        <div class="countdown" id="countdown" role="timer" aria-live="off" aria-label="Time remaining until 2027">
+          <div class="time-unit" id="unit-days">
+            <span class="time-value" id="cd-days">00</span>
+            <span class="time-label">DAYS</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value" id="cd-hours">00</span>
+            <span class="time-label">HOURS</span>
+          </div>
+          <div class="time-unit">
+            <span class="time-value" id="cd-minutes">00</span>
+            <span class="time-label">MINUTES</span>
+          </div>
+          <div class="time-unit time-unit--seconds">
+            <span class="time-value" id="cd-seconds">00</span>
+            <span class="time-label">SECONDS</span>
+          </div>
+        </div>
+
+        <p class="midnight-banner" id="midnight-banner" hidden>
+          Welcome to 2027 ✨ Wishing you love, peace &amp; endless bright days!
+        </p>
+
+        <p class="tz-note" id="tz-note">Counting down to midnight in your timezone</p>
+
+        <div class="hero-cta-row">
+          <a href="#letter-section" class="btn-primary">
+            Open your letter
+            <span aria-hidden="true">↓</span>
+          </a>
+          <button type="button" class="btn-ghost" id="btn-fireworks">
+            Launch fireworks ✨
+          </button>
+          <button type="button" class="btn-ghost" id="btn-preview-midnight">
+            Preview 2027
+          </button>
+        </div>
+
+        <p class="tap-hint" aria-hidden="true">Tap anywhere in the night sky to spark fireworks</p>
+      </div>
+
+      <!-- Layered Vector Mountains & Pine Forest Silhouette (matches reference image) -->
+      <svg class="landscape-svg" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <linearGradient id="mtnFarPink" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#a86d80" />
+            <stop offset="100%" stop-color="#69485d" />
+          </linearGradient>
+          <linearGradient id="mtnFarRose" x1="0.2" y1="0" x2="0.8" y2="1">
+            <stop offset="0%" stop-color="#d295a2" />
+            <stop offset="65%" stop-color="#9e6d80" />
+            <stop offset="100%" stop-color="#4e3d52" />
+          </linearGradient>
+          <linearGradient id="mtnLeft" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#534663" />
+            <stop offset="100%" stop-color="#2c263e" />
+          </linearGradient>
+          <linearGradient id="mtnCenter" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#493f5a" />
+            <stop offset="100%" stop-color="#231e34" />
+          </linearGradient>
+          <linearGradient id="mtnRight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4e4058" />
+            <stop offset="100%" stop-color="#1e1b2f" />
+          </linearGradient>
+          <linearGradient id="slopeLeft" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#403e52" />
+            <stop offset="100%" stop-color="#1d1b2d" />
+          </linearGradient>
+          <linearGradient id="slopeRight" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#4b475d" />
+            <stop offset="100%" stop-color="#141223" />
+          </linearGradient>
+          <linearGradient id="deepGround" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#181628" />
+            <stop offset="100%" stop-color="#141223" />
+          </linearGradient>
+        </defs>
+
+        <!-- Distant dusty rose peaks (right side warmth) -->
+        <path fill="url(#mtnFarPink)" opacity="0.72"
+          d="M840 310 Q950 185 1060 280 Q1140 215 1245 310 L1245 450 L840 450 Z" />
+        <path fill="url(#mtnFarRose)" opacity="0.88"
+          d="M1070 330 Q1265 40 1440 250 L1440 480 L1070 480 Z" />
+
+        <!-- Mid rolling mountains -->
+        <path fill="url(#mtnLeft)"
+          d="M0 320 Q180 120 380 215 Q490 265 590 310 L590 500 L0 500 Z" />
+        <path fill="url(#mtnCenter)"
+          d="M270 360 Q510 95 720 275 Q820 210 940 310 L940 500 L270 500 Z" />
+        <path fill="url(#mtnRight)"
+          d="M780 340 Q1060 110 1250 285 Q1360 220 1440 290 L1440 500 L780 500 Z" />
+
+        <!-- Distant misty pine band -->
+        <g id="trees-far" fill="#2c263d" opacity="0.82"></g>
+
+        <!-- Left & right diagonal hills matching reference composition -->
+        <polygon fill="url(#slopeLeft)" points="0,280 650,520 0,520" />
+        <polygon fill="url(#slopeRight)" points="1440,340 720,520 1440,520" />
+
+        <!-- Deep dark pine silhouettes along both ridges -->
+        <g id="trees-mid" fill="#141223"></g>
+
+        <!-- Foreground crisp translucent slate-blue pine cones -->
+        <g id="trees-fore" opacity="0.92"></g>
+
+        <!-- Smooth dark anchor into the scrollable content -->
+        <rect x="0" y="510" width="1440" height="14" fill="url(#deepGround)" />
+      </svg>
+    </section>
+
+    <!-- =====================================================
+         SECTION 2: Sealed Personal Letter
+         ===================================================== -->
+    <section class="section letter-section" id="letter-section" aria-labelledby="letter-heading">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p class="eyebrow">A note from the heart</p>
+          <h2 id="letter-heading" class="section-title">Before the clock strikes twelve</h2>
+          <p class="section-subtitle">Tap the wax seal to open a little New Year letter saved for you.</p>
+        </header>
+
+        <div class="envelope-stage reveal-on-scroll">
+          <button type="button" class="envelope-card" id="envelope-toggle" aria-expanded="false" aria-controls="letter-paper">
+            <span class="envelope-flap" aria-hidden="true"></span>
+            <span class="wax-seal" aria-hidden="true">27</span>
+            <span class="envelope-prompt">
+              <strong id="envelope-label">Tap to break the seal</strong>
+              <span id="envelope-sub">A personal wish for 2027</span>
+            </span>
+          </button>
+
+          <article class="letter-paper" id="letter-paper" hidden>
+            <p class="letter-date">New Year's Eve · 2026 → 2027</p>
+            <p class="letter-salutation" id="letter-salutation">My dearest friend,</p>
+            <div class="letter-body" id="letter-body">
+              <p>
+                As the last quiet days of 2026 slip away under this winter sky, I wanted to stop and remind you how genuinely grateful I am to have you in my life.
+              </p>
+              <p>
+                You probably don't even realize how many ordinary days felt lighter just because you existed in them — the laughs we shared, the quiet check-ins, and the strength you carry even when things aren't easy.
+              </p>
+              <p>
+                For <strong>2027</strong>, my wish for you isn't perfection. It's mornings that feel peaceful, dreams that finally catch wind, laughter that makes your cheeks hurt, and the quiet certainty that you are deeply loved — always.
+              </p>
+            </div>
+            <p class="letter-signoff">
+              With all my warmth,<br />
+              <span class="signature" id="letter-signature">Always cheering for you ♥</span>
+            </p>
+            <div class="letter-actions">
+              <button type="button" class="btn-soft" id="btn-close-letter">Fold letter back</button>
+              <button type="button" class="btn-soft" id="btn-spark-hug">Send a hug back ♥</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 3: Release a Wish Lantern into the 2027 Sky
+         ===================================================== -->
+    <section class="section lantern-section" id="wishes-section" aria-labelledby="wishes-heading">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p class="eyebrow">Make a wish</p>
+          <h2 id="wishes-heading" class="section-title">Release a lantern into 2027</h2>
+          <p class="section-subtitle">Write a dream, a hope, or a quiet promise for the new year — watch it float upward into the sky.</p>
+        </header>
+
+        <form class="wish-form reveal-on-scroll" id="wish-form">
+          <label for="wish-input" class="sr-only">Your wish for 2027</label>
+          <input
+            type="text"
+            id="wish-input"
+            class="wish-input"
+            maxlength="120"
+            placeholder="In 2027, I wish for..."
+            required
+          />
+          <button type="submit" class="btn-primary">Release lantern 🏮</button>
+        </form>
+
+        <p class="wish-feedback" id="wish-feedback" role="status" aria-live="polite"></p>
+
+        <ul class="wish-list reveal-on-scroll" id="wish-list" aria-label="Glowing wishes for 2027"></ul>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 4: 12 Months of Little Blessings
+         ===================================================== -->
+    <section class="section blessings-section" id="blessings-section" aria-labelledby="blessings-heading">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p class="eyebrow">Month by month</p>
+          <h2 id="blessings-heading" class="section-title">12 blessings for your 2027</h2>
+          <p class="section-subtitle">Open any month to unwrap a little wish waiting for you throughout the year.</p>
+        </header>
+
+        <div class="months-grid" id="months-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 5: "Open When..." Sealed Notes
+         ===================================================== -->
+    <section class="section openwhen-section" id="openwhen-section" aria-labelledby="openwhen-heading">
+      <div class="container">
+        <header class="section-header reveal-on-scroll">
+          <p class="eyebrow">Save this link for later</p>
+          <h2 id="openwhen-heading" class="section-title">Open when you need it</h2>
+          <p class="section-subtitle">Four pocket notes you can come back to any day of 2027.</p>
+        </header>
+
+        <div class="openwhen-grid" id="openwhen-grid"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         SECTION 6: Reflection & Toast to 2027
+         ===================================================== -->
+    <section class="section toast-section" id="toast-section" aria-labelledby="toast-heading">
+      <div class="container">
+        <div class="toast-card reveal-on-scroll">
+          <p class="eyebrow">A quiet toast</p>
+          <h2 id="toast-heading" class="section-title">Thank you for being part of 2026</h2>
+          <p class="toast-copy">
+            May 2027 bring softer mornings, braver steps, kinder days, and unforgettable memories with the people who feel like home.
+          </p>
+
+          <div class="toast-stats" aria-label="2027 fun facts">
+            <div class="stat-pill">
+              <span class="stat-num">365</span>
+              <span class="stat-label">Fresh mornings</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">52</span>
+              <span class="stat-label">New chances</span>
+            </div>
+            <div class="stat-pill">
+              <span class="stat-num">∞</span>
+              <span class="stat-label">Reasons to smile</span>
+            </div>
+          </div>
+
+          <div class="hero-cta-row toast-actions">
+            <button type="button" class="btn-primary" id="btn-toast-hug">
+              Send a hug &amp; sparkle ♥
+            </button>
+            <button type="button" class="btn-ghost" id="btn-share-bottom">
+              Make one for someone else →
+            </button>
+          </div>
+          <p class="hug-counter" id="hug-counter" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Crafted under a twilight sky · Happy New Year <strong>2027</strong> ✨</p>
+    <a href="#hero" class="footer-link">Back to countdown ↑</a>
+  </footer>
+
+  <!-- =====================================================
+       Native Accessible Dialog: Month Blessing / Open-When Note
+       (light-dismiss via closedby="any" + JS fallback)
+       ===================================================== -->
+  <dialog id="note-dialog" class="gift-dialog" closedby="any" aria-labelledby="note-dialog-title">
+    <div class="dialog-inner">
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close note">✕</button>
+      <p class="dialog-eyebrow" id="note-dialog-eyebrow"></p>
+      <h3 class="dialog-title" id="note-dialog-title"></h3>
+      <p class="dialog-body" id="note-dialog-body"></p>
+      <p class="dialog-footer-note" id="note-dialog-meta"></p>
+      <div class="dialog-actions">
+        <button type="button" class="btn-primary" data-close-dialog>Keep this close ♥</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- =====================================================
+       Native Accessible Dialog: Personalize & Share Link
+       ===================================================== -->
+  <dialog id="share-dialog" class="gift-dialog" closedby="any" aria-labelledby="share-dialog-title">
+    <div class="dialog-inner">
+      <button type="button" class="dialog-close" data-close-dialog aria-label="Close personalize modal">✕</button>
+      <p class="dialog-eyebrow">Make it personal</p>
+      <h3 class="dialog-title" id="share-dialog-title">Personalize this link for someone special</h3>
+      <p class="dialog-sub">When they open your link, the countdown, letter, and notes will greet them by name.</p>
+
+      <form class="share-form" id="share-form">
+        <label class="field">
+          <span>Their name</span>
+          <input type="text" id="input-to" maxlength="40" placeholder="e.g. Mom, Priya, Bestie" />
+        </label>
+        <label class="field">
+          <span>From (your name)</span>
+          <input type="text" id="input-from" maxlength="40" placeholder="e.g. Tarun" />
+        </label>
+        <label class="field">
+          <span>Optional personal note in the letter</span>
+          <textarea id="input-note" rows="3" maxlength="260" placeholder="Write a short memory or promise just for them..."></textarea>
+        </label>
+
+        <div class="share-preview">
+          <label for="share-url" class="sr-only">Shareable personalized URL</label>
+          <input type="text" id="share-url" readonly />
+          <button type="button" class="btn-primary" id="btn-copy-link">Copy link</button>
+        </div>
+
+        <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+
+        <div class="share-row">
+          <a id="btn-whatsapp" class="btn-whatsapp" href="#" target="_blank" rel="noopener noreferrer">
+            Share on WhatsApp
+          </a>
+          <button type="button" class="btn-soft" id="btn-apply-here">Preview on page</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
