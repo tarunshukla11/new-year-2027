@@ -162,6 +162,7 @@
 
   let previewingMidnight = false;
   let celebrated = false;
+  let heroFireworks = null;
 
   try {
     const tzName = Intl.DateTimeFormat().resolvedOptions().timeZone;
@@ -192,11 +193,18 @@
       cdHours.textContent = '00';
       cdMinutes.textContent = '00';
       cdSeconds.textContent = '00';
+      unitDays.hidden = true;
       midnightBanner.hidden = false;
       tzNote.textContent = 'Happy New Year 2027! 🎉';
       if (!celebrated) {
         celebrated = true;
-        launchFireworkSalvo(7);
+        setTimeout(() => {
+          try {
+            launchFireworkSalvo(7);
+          } catch {
+            /* ignore if canvas not ready yet */
+          }
+        }, 600);
       }
       return;
     }
@@ -507,8 +515,6 @@
   });
 
   /* ---------- 5b. Real Physics Fireworks (crashmax-dev/fireworks-js) ---------- */
-  let heroFireworks = null;
-
   function initFireworksJs() {
     const container = document.getElementById('fireworks-layer');
     if (!container || !window.Fireworks) return;
